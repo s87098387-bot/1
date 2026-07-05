@@ -1,0 +1,14 @@
+# Python 依赖
+#
+# 当前范围：仅 db/init_db.py 用到（pymysql + bcrypt）
+# 后续后端 / 前端 / 工具脚本加入时，必须同步更新本文件
+#
+# 安装：pip install -r requirements.txt
+# 推荐在虚拟环境里安装（如 Anaconda / venv / poetry / uv）
+#
+# 版本说明：以下版本在 Python 3.9–3.13（Windows / Linux / macOS）经本地测试通过。
+#          钉 == 而非 >=，保证跨机器复现一致；升级前需手动测试。
+
+# 数据库初始化脚本（db/init_db.py）
+pymysql==1.2.0
+bcrypt==5.0.0
