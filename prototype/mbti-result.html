@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>MBTI 结果 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="chat.html" class="nav-item">开始对话</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="position: relative; z-index: 1;">
+    <div class="container" style="padding-top: 96px; padding-bottom: 40px;">
+      <div style="max-width: 960px; margin: 0 auto;">
+        <!-- 类型徽章 -->
+        <div class="card card-healing" style="text-align: center; padding: 48px 32px; margin-bottom: 24px;">
+          <div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: white; border-radius: 9999px; font-size: 13px; color: var(--primary-700); margin-bottom: 20px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="9 11 12 14 22 4"/></svg>
+            测试完成 · 永久保存
+          </div>
+          <h1 style="font-family: var(--font-heading-cn); font-size: 80px; font-weight: 700; background: linear-gradient(135deg, var(--primary-600), var(--accent-500)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 16px;">
+            INFP
+          </h1>
+          <p style="font-family: var(--font-heading-cn); font-size: 28px; font-weight: 500; color: var(--neutral-700); margin-bottom: 16px;">调停者 · Mediator</p>
+          <p style="font-size: 16px; color: var(--neutral-600); line-height: 1.7; max-width: 600px; margin: 0 auto;">
+            理想主义、富有同情心、内省。INFP 重视内心世界的和谐，会被深刻的情感和人文关怀所驱动。
+          </p>
+        </div>
+
+        <!-- 雷达图 -->
+        <div class="card" style="margin-bottom: 24px;">
+          <h2 style="font-family: var(--font-heading-cn); font-size: 20px; font-weight: 600; color: var(--neutral-800); margin-bottom: 16px;">4 维度倾向</h2>
+          <div id="radarChart" style="width: 100%; height: 380px;"></div>
+        </div>
+
+        <!-- 详细百分比 -->
+        <div class="card" style="margin-bottom: 24px;">
+          <h2 style="font-family: var(--font-heading-cn); font-size: 20px; font-weight: 600; color: var(--neutral-800); margin-bottom: 16px;">维度详情</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div style="padding: 16px; background: var(--primary-50); border-radius: 12px;">
+              <div class="flex justify-between mb-2"><span style="font-weight: 600;">E 外向</span><span style="color: var(--primary-700); font-weight: 600;">15%</span></div>
+              <div style="background: white; height: 8px; border-radius: 4px; overflow: hidden;"><div style="width: 15%; height: 100%; background: var(--primary-500);"></div></div>
+              <div class="flex justify-between mt-3 mb-2"><span style="font-weight: 600;">I 内向</span><span style="color: var(--primary-700); font-weight: 600;">85%</span></div>
+              <div style="background: white; height: 8px; border-radius: 4px; overflow: hidden;"><div style="width: 85%; height: 100%; background: var(--primary-700);"></div></div>
+            </div>
+            <div style="padding: 16px; background: var(--accent-50); border-radius: 12px;">
+              <div class="flex justify-between mb-2"><span style="font-weight: 600;">S 实感</span><span style="color: var(--accent-700); font-weight: 600;">30%</span></div>
+              <div style="background: white; height: 8px; border-radius: 4px; overflow: hidden;"><div style="width: 30%; height: 100%; background: var(--accent-500);"></div></div>
+              <div class="flex justify-between mt-3 mb-2"><span style="font-weight: 600;">N 直觉</span><span style="color: var(--accent-700); font-weight: 600;">70%</span></div>
+              <div style="background: white; height: 8px; border-radius: 4px; overflow: hidden;"><div style="width: 70%; height: 100%; background: var(--accent-700);"></div></div>
+            </div>
+            <div style="padding: 16px; background: #FEF3C7; border-radius: 12px;">
+              <div class="flex justify-between mb-2"><span style="font-weight: 600;">T 思维</span><span style="color: var(--warning-700); font-weight: 600;">25%</span></div>
+              <div style="background: white; height: 8px; border-radius: 4px; overflow: hidden;"><div style="width: 25%; height: 100%; background: var(--warning-500);"></div></div>
+              <div class="flex justify-between mt-3 mb-2"><span style="font-weight: 600;">F 情感</span><span style="color: var(--warning-700); font-weight: 600;">75%</span></div>
+              <div style="background: white; height: 8px; border-radius: 4px; overflow: hidden;"><div style="width: 75%; height: 100%; background: #B45309;"></div></div>
+            </div>
+            <div style="padding: 16px; background: #D1FAE5; border-radius: 12px;">
+              <div class="flex justify-between mb-2"><span style="font-weight: 600;">J 判断</span><span style="color: var(--success-700); font-weight: 600;">40%</span></div>
+              <div style="background: white; height: 8px; border-radius: 4px; overflow: hidden;"><div style="width: 40%; height: 100%; background: var(--success-500);"></div></div>
+              <div class="flex justify-between mt-3 mb-2"><span style="font-weight: 600;">P 感知</span><span style="color: var(--success-700); font-weight: 600;">60%</span></div>
+              <div style="background: white; height: 8px; border-radius: 4px; overflow: hidden;"><div style="width: 60%; height: 100%; background: var(--success-700);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 沟通建议 -->
+        <div class="card" style="margin-bottom: 24px;">
+          <h2 style="font-family: var(--font-heading-cn); font-size: 20px; font-weight: 600; color: var(--neutral-800); margin-bottom: 16px;">沟通偏好建议</h2>
+          <p style="font-size: 14px; color: var(--neutral-600); margin-bottom: 16px;">助手将根据你的 INFP 倾向调整共情话术：</p>
+          <ul style="list-style: none; padding: 0;">
+            <li style="padding: 10px 0; border-bottom: 1px solid var(--neutral-100); display: flex; align-items: center; gap: 12px;">
+              <div style="width: 28px; height: 28px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary-700)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span style="color: var(--neutral-700);">喜欢深度而非广度的对话</span>
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid var(--neutral-100); display: flex; align-items: center; gap: 12px;">
+              <div style="width: 28px; height: 28px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary-700)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span style="color: var(--neutral-700);">倾向于内省式自我探索</span>
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid var(--neutral-100); display: flex; align-items: center; gap: 12px;">
+              <div style="width: 28px; height: 28px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary-700)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span style="color: var(--neutral-700);">对真诚的情感表达敏感</span>
+            </li>
+            <li style="padding: 10px 0; display: flex; align-items: center; gap: 12px;">
+              <div style="width: 28px; height: 28px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary-700)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span style="color: var(--neutral-700);">可能需要独处时间恢复能量</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 操作 -->
+        <div class="flex gap-4" style="justify-content: center;">
+          <a href="chat.html" class="btn btn-primary btn-lg">开始对话</a>
+          <a href="profile.html" class="btn btn-secondary btn-lg">个人中心</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const chart = echarts.init(document.getElementById('radarChart'));
+    chart.setOption({
+      tooltip: {},
+      radar: {
+        indicator: [
+          { name: 'E 外向', max: 100 },
+          { name: 'I 内向', max: 100 },
+          { name: 'S 实感', max: 100 },
+          { name: 'N 直觉', max: 100 },
+          { name: 'T 思维', max: 100 },
+          { name: 'F 情感', max: 100 },
+          { name: 'J 判断', max: 100 },
+          { name: 'P 感知', max: 100 },
+        ],
+        shape: 'polygon',
+        splitNumber: 5,
+        axisName: { color: '#52525B', fontSize: 13 },
+        splitLine: { lineStyle: { color: 'rgba(139, 92, 246, 0.15)' } },
+        splitArea: { areaStyle: { color: ['rgba(236, 254, 255, 0.4)', 'rgba(245, 243, 255, 0.4)'] } },
+      },
+      series: [{
+        type: 'radar',
+        data: [{
+          value: [15, 85, 30, 70, 25, 75, 40, 60],
+          name: 'INFP 维度倾向',
+          areaStyle: { color: 'rgba(139, 92, 246, 0.3)' },
+          lineStyle: { color: '#8B5CF6', width: 2 },
+          itemStyle: { color: '#0891B2' },
+        }],
+      }],
+    });
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

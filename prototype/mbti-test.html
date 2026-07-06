@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>MBTI 测试 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="chat.html" class="nav-item">跳过此测试</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="position: relative; z-index: 1;">
+    <div class="container" style="padding-top: 96px; padding-bottom: 40px;">
+      <div style="max-width: 720px; margin: 0 auto;">
+        <!-- 进度区 -->
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <h2 style="font-family: var(--font-heading-cn); font-size: 22px; font-weight: 600; color: var(--neutral-800); margin-bottom: 4px;">MBTI 人格测试</h2>
+              <p style="font-size: 14px; color: var(--neutral-500);">共 <strong id="totalCount">12</strong> 题，约 3 分钟</p>
+            </div>
+            <span class="tag tag-primary" id="dimTag" style="font-size: 14px; padding: 6px 14px;">维度 1/4</span>
+          </div>
+          <!-- 维度进度条 -->
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;">
+            <div style="height: 4px; background: var(--primary-500); border-radius: 2px;"></div>
+            <div style="height: 4px; background: var(--neutral-200); border-radius: 2px;"></div>
+            <div style="height: 4px; background: var(--neutral-200); border-radius: 2px;"></div>
+            <div style="height: 4px; background: var(--neutral-200); border-radius: 2px;"></div>
+          </div>
+          <!-- 总进度条 -->
+          <div style="background: var(--neutral-100); height: 8px; border-radius: 4px; overflow: hidden;">
+            <div id="progressBar" style="width: 8.33%; height: 100%; background: linear-gradient(90deg, var(--primary-500), var(--accent-500)); transition: width 300ms ease-out;"></div>
+          </div>
+          <div class="flex justify-between mt-2 text-xs text-muted">
+            <span id="currentQ">第 1 题</span>
+            <span id="currentPct">8%</span>
+          </div>
+        </div>
+
+        <!-- 题目卡片 -->
+        <div class="card card-healing" id="questionCard" style="padding: 40px;">
+          <div class="tag tag-primary mb-4" id="qDimension">EI · 外向 / 内向</div>
+          <h3 style="font-family: var(--font-heading-cn); font-size: 24px; font-weight: 600; color: var(--neutral-800); line-height: 1.4; margin-bottom: 32px;">
+            <span id="qNumber">Q1.</span> <span id="qText">在社交聚会中，你更倾向于：</span>
+          </h3>
+
+          <!-- 选项 -->
+          <div id="optionsContainer" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+          <!-- 量表 -->
+          <div style="margin-top: 32px; padding: 20px; background: white; border-radius: 12px;">
+            <div class="flex justify-between text-xs text-muted mb-2">
+              <span id="leftLabel">偏向 E（外向）</span>
+              <span id="rightLabel">偏向 I（内向）</span>
+            </div>
+            <div id="scaleBar" style="display: flex; gap: 6px;">
+              <div style="flex: 1; height: 8px; background: var(--neutral-200); border-radius: 4px; cursor: pointer; transition: all 200ms;" data-score="1"></div>
+              <div style="flex: 1; height: 8px; background: var(--neutral-200); border-radius: 4px; cursor: pointer; transition: all 200ms;" data-score="2"></div>
+              <div style="flex: 1; height: 8px; background: var(--neutral-200); border-radius: 4px; cursor: pointer; transition: all 200ms;" data-score="3"></div>
+              <div style="flex: 1; height: 8px; background: var(--neutral-200); border-radius: 4px; cursor: pointer; transition: all 200ms;" data-score="4"></div>
+              <div style="flex: 1; height: 8px; background: var(--neutral-200); border-radius: 4px; cursor: pointer; transition: all 200ms;" data-score="5"></div>
+            </div>
+          </div>
+
+          <!-- 底部按钮 -->
+          <div class="flex justify-between mt-8">
+            <button id="prevBtn" class="btn btn-ghost" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              上一题
+            </button>
+            <button id="skipBtn" class="btn btn-ghost">跳过此测试</button>
+            <button id="nextBtn" class="btn btn-primary" disabled>
+              下一题
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const questions = [
+      { id: 'q001', dim: 'EI', dimName: 'EI · 外向 / 内向', leftLabel: '偏向 E（外向）', rightLabel: '偏向 I（内向）',
+        text: '在社交聚会中，你更倾向于：',
+        options: [
+          { text: '主动与多人交流，从人群中获取能量' },
+          { text: '在轻松的氛围中活跃气氛' },
+          { text: '需要独处时间恢复能量' },
+          { text: '与少数熟悉的人深聊' },
+        ] },
+      { id: 'q002', dim: 'EI', dimName: 'EI · 外向 / 内向', leftLabel: '偏向 E（外向）', rightLabel: '偏向 I（内向）',
+        text: '面对一个新环境，你通常：',
+        options: [{ text: '很快认识新朋友' }, { text: '主动表达自己的看法' }, { text: '先观察一段时间再融入' }, { text: '倾向于保持低调' }] },
+      { id: 'q003', dim: 'EI', dimName: 'EI · 外向 / 内向', leftLabel: '偏向 E（外向）', rightLabel: '偏向 I（内向）',
+        text: '一天结束后，你更享受：',
+        options: [{ text: '和朋友一起吃饭聊天' }, { text: '参加小组活动或派对' }, { text: '一个人在家看书或追剧' }, { text: '安静的散步或冥想' }] },
+
+      { id: 'q004', dim: 'SN', dimName: 'SN · 实感 / 直觉', leftLabel: '偏向 S（实感）', rightLabel: '偏向 N（直觉）',
+        text: '面对一个项目，你更关注：',
+        options: [{ text: '具体的步骤和当下的事实' }, { text: '已验证的方法' }, { text: '整体的可能性和长远意义' }, { text: '未来愿景与创新' }] },
+      { id: 'q005', dim: 'SN', dimName: 'SN · 实感 / 直觉', leftLabel: '偏向 S（实感）', rightLabel: '偏向 N（直觉）',
+        text: '你更倾向于相信：',
+        options: [{ text: '经验与已验证的方法' }, { text: '具体的数字和数据' }, { text: '直觉与灵感' }, { text: '理论的可能性' }] },
+      { id: 'q006', dim: 'SN', dimName: 'SN · 实感 / 直觉', leftLabel: '偏向 S（实感）', rightLabel: '偏向 N（直觉）',
+        text: '描述一个场景时，你喜欢：',
+        options: [{ text: '列举具体的细节' }, { text: '注重事实和数据' }, { text: '描绘整体的氛围' }, { text: '使用比喻和联想' }] },
+
+      { id: 'q007', dim: 'TF', dimName: 'TF · 思维 / 情感', leftLabel: '偏向 T（思维）', rightLabel: '偏向 F（情感）',
+        text: '做决定时，你更看重：',
+        options: [{ text: '逻辑与客观标准' }, { text: '分析与理性' }, { text: '对他人的影响与价值观' }, { text: '人际关系和谐' }] },
+      { id: 'q008', dim: 'TF', dimName: 'TF · 思维 / 情感', leftLabel: '偏向 T（思维）', rightLabel: '偏向 F（情感）',
+        text: '当朋友向你倾诉烦恼时，你：',
+        options: [{ text: '先分析问题并给出建议' }, { text: '就事论事地讨论' }, { text: '先表达理解和共情' }, { text: '陪伴与情感支持' }] },
+      { id: 'q009', dim: 'TF', dimName: 'TF · 思维 / 情感', leftLabel: '偏向 T（思维）', rightLabel: '偏向 F（情感）',
+        text: '你更欣赏哪种表达：',
+        options: [{ text: '直截了当、就事论事' }, { text: '客观中立的分析' }, { text: '委婉含蓄、照顾感受' }, { text: '富有情感和温度' }] },
+
+      { id: 'q010', dim: 'JP', dimName: 'JP · 判断 / 感知', leftLabel: '偏向 J（判断）', rightLabel: '偏向 P（感知）',
+        text: '关于计划与安排：',
+        options: [{ text: '喜欢提前规划，享受完成清单' }, { text: '倾向于有条理的生活' }, { text: '更喜欢随机应变，保持开放' }, { text: '享受当下的灵活选择' }] },
+      { id: 'q011', dim: 'JP', dimName: 'JP · 判断 / 感知', leftLabel: '偏向 J（判断）', rightLabel: '偏向 P（感知）',
+        text: '面对截止日期，你：',
+        options: [{ text: '提前完成，不喜欢最后一刻' }, { text: '严格按计划推进' }, { text: '在压力下反而更有灵感' }, { text: '临近截止才有动力' }] },
+      { id: 'q012', dim: 'JP', dimName: 'JP · 判断 / 感知', leftLabel: '偏向 J（判断）', rightLabel: '偏向 P（感知）',
+        text: '旅行时，你更喜欢：',
+        options: [{ text: '详细规划每一天的行程' }, { text: '提前预定所有景点' }, { text: '到了当地再随性探索' }, { text: '留出自由时间' }] },
+    ];
+
+    const dimensions = ['EI', 'SN', 'TF', 'JP'];
+    let currentIndex = 0;
+    const answers = {};
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      document.getElementById('qDimension').textContent = q.dimName;
+      document.getElementById('qNumber').textContent = `Q${currentIndex + 1}.`;
+      document.getElementById('qText').textContent = q.text;
+      document.getElementById('leftLabel').textContent = q.leftLabel;
+      document.getElementById('rightLabel').textContent = q.rightLabel;
+
+      const dimIdx = dimensions.indexOf(q.dim);
+      document.getElementById('dimTag').textContent = `维度 ${dimIdx + 1}/4`;
+      document.querySelectorAll('.card .tag')[1].style.display = 'inline-flex';
+
+      const opts = document.getElementById('optionsContainer');
+      opts.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const div = document.createElement('div');
+        div.style.cssText = 'padding: 14px 16px; background: white; border: 1.5px solid var(--neutral-200); border-radius: 10px; cursor: pointer; transition: all 200ms; display: flex; align-items: center; gap: 12px;';
+        div.innerHTML = `
+          <div style="width: 24px; height: 24px; border: 2px solid var(--neutral-300); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <div class="opt-dot" style="width: 12px; height: 12px; border-radius: 50%; background: transparent;"></div>
+          </div>
+          <span style="font-size: 15px; color: var(--neutral-700);">${opt.text}</span>
+        `;
+        div.addEventListener('mouseenter', () => { div.style.borderColor = 'var(--primary-300)'; });
+        div.addEventListener('mouseleave', () => { if (!div.classList.contains('selected')) div.style.borderColor = 'var(--neutral-200)'; });
+        div.addEventListener('click', () => {
+          document.querySelectorAll('#optionsContainer > div').forEach(d => { d.classList.remove('selected'); d.style.borderColor = 'var(--neutral-200)'; d.querySelector('.opt-dot').style.background = 'transparent'; });
+          div.classList.add('selected');
+          div.style.borderColor = 'var(--primary-500)';
+          div.querySelector('.opt-dot').style.background = 'var(--primary-500)';
+          const score = i < 2 ? (i === 0 ? 1 : 2) : (i === 2 ? 4 : 5);
+          answers[q.id] = score;
+          document.getElementById('nextBtn').disabled = false;
+          // 高亮 scale
+          document.querySelectorAll('#scaleBar > div').forEach(b => b.style.background = 'var(--neutral-200)');
+          const targetScale = document.querySelector(`#scaleBar > div[data-score="${score}"]`);
+          if (targetScale) targetScale.style.background = 'var(--primary-500)';
+        });
+        opts.appendChild(div);
+      });
+
+      // 进度
+      const pct = ((currentIndex + 1) / questions.length) * 100;
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('currentQ').textContent = `第 ${currentIndex + 1} 题`;
+      document.getElementById('currentPct').textContent = Math.round(pct) + '%';
+
+      // 维度进度条
+      const dimBars = document.querySelectorAll('.card > div:nth-child(2) > div');
+      dimBars.forEach((bar, idx) => {
+        if (idx < dimIdx) bar.style.background = 'var(--primary-500)';
+        else if (idx === dimIdx) bar.style.background = 'linear-gradient(90deg, var(--primary-500), var(--primary-300))';
+        else bar.style.background = 'var(--neutral-200)';
+      });
+
+      // 按钮状态
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      const isLast = currentIndex === questions.length - 1;
+      document.getElementById('nextBtn').innerHTML = isLast ? `查看结果 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>` : `下一题 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+
+      // scale bar 事件
+      document.querySelectorAll('#scaleBar > div').forEach(bar => {
+        bar.addEventListener('click', () => {
+          document.querySelectorAll('#scaleBar > div').forEach(b => b.style.background = 'var(--neutral-200)');
+          bar.style.background = 'var(--primary-500)';
+          answers[q.id] = parseInt(bar.dataset.score);
+          document.getElementById('nextBtn').disabled = false;
+        });
+      });
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); }
+      else {
+        // 提交，跳转结果
+        localStorage.setItem('mbti_answers', JSON.stringify(answers));
+        window.location.href = 'mbti-result.html';
+      }
+    });
+
+    document.getElementById('skipBtn').addEventListener('click', () => {
+      if (confirm('确定跳过 MBTI 测试？稍后可在个人中心补做。')) {
+        window.location.href = 'chat.html';
+      }
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>对话 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/markdown-it@14/dist/markdown-it.min.js"></script>
+</head>
+<body style="background: var(--neutral-50);">
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="chat.html" class="nav-item active">对话</a>
+        <a href="resources.html" class="nav-item">资源</a>
+        <a href="emotion-archive.html" class="nav-item">档案</a>
+        <a href="profile.html" class="nav-item">个人中心</a>
+      </nav>
+      <div class="user-menu">
+        <div class="avatar" id="userAvatar">A</div>
+        <span class="text-sm font-medium" id="userName">测试用户A</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="chat-shell">
+      <!-- 左侧会话历史（GPT 风） -->
+      <aside class="chat-history" aria-label="会话历史">
+        <div class="chat-history-header">
+          <span class="chat-history-title">历史会话</span>
+          <button class="chat-history-new" type="button" onclick="startNewConversation()">+ 新建</button>
+        </div>
+        <div class="conv-list" id="convList">
+          <!-- JS 动态渲染 -->
+        </div>
+      </aside>
+
+      <!-- 中部居中对话流 -->
+      <section class="chat-main-column">
+        <div class="card">
+          <!-- 对话流 -->
+          <div id="messageList">
+            <!-- 消息会动态插入 -->
+          </div>
+
+          <!-- 情绪标签条（当前会话） -->
+          <div style="padding: 8px 24px; background: white; border-top: 1px solid var(--neutral-200); display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--neutral-500);">
+            <span>当前会话情绪：</span>
+            <span class="tag tag-warning" id="lastEmotionTag">焦虑 0.75</span>
+            <span style="margin-left: auto;">消息 <span id="msgCount">0</span></span>
+          </div>
+
+          <!-- 输入区 -->
+          <div style="padding: 16px 24px; background: white; border-radius: 0 0 12px 12px;">
+            <div class="flex gap-3 items-end">
+              <textarea
+                id="chatInput"
+                class="textarea"
+                placeholder="写下你的感受... (最多 500 字)"
+                rows="2"
+                style="resize: none; min-height: 56px; max-height: 160px;"
+                maxlength="500"
+              ></textarea>
+              <button id="sendBtn" class="btn btn-primary" onclick="sendMessage()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                发送
+              </button>
+            </div>
+            <div class="flex justify-between mt-2 text-xs text-muted">
+              <span>提示：按 Ctrl+Enter 快速发送</span>
+              <span><span id="charCount">0</span>/500</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 演示控制台抽屉（R2：默认收起，点击展开；与 main 同级避开 stacking context） -->
+  <div class="demo-console-drawer" id="demoConsoleDrawer">
+    <button type="button" class="demo-trigger" id="demoTrigger" onclick="toggleDemoDrawer()" aria-expanded="false" aria-controls="demoPanel" title="打开演示控制台">🧪</button>
+    <div class="demo-panel" id="demoPanel" hidden>
+      <div class="text-xs text-muted mb-2">演示控制台</div>
+      <div class="text-xs mb-2"><strong>当前用户：</strong><span id="demoUserName">alice (INFP)</span></div>
+      <div class="text-xs mb-3"><strong>MBTI：</strong><span class="tag tag-primary" id="demoUserMbti">INFP</span></div>
+      <div class="text-xs font-semibold mb-2">快捷触发（演示用）：</div>
+      <div class="flex gap-2" style="flex-wrap: wrap;">
+        <button onclick="triggerRisk('low')" class="btn btn-sm" style="padding:4px 10px; font-size:11px; background:#F1F5F9; color:#475569;">low</button>
+        <button onclick="triggerRisk('medium')" class="btn btn-sm" style="padding:4px 10px; font-size:11px; background:#FFFBEB; color:#92400E;">medium</button>
+        <button onclick="triggerRisk('high')" class="btn btn-sm" style="padding:4px 10px; font-size:11px; background:#FFF7ED; color:#9A3412;">high</button>
+        <button onclick="triggerRisk('critical')" class="btn btn-sm" style="padding:4px 10px; font-size:11px; background:#FEF2F2; color:#7F1D1D;">critical</button>
+      </div>
+      <button onclick="showAgeRecheck()" class="btn btn-sm mt-2 w-full" style="padding:4px 10px; font-size:11px; background:var(--accent-100); color:var(--accent-700);">未成年人二次验证</button>
+    </div>
+  </div>
+
+  <!-- 全屏 critical 引导（保留原行为） -->
+  <div id="fullscreenModal" class="modal-overlay" style="display: none;">
+    <div class="modal modal-lg" style="text-align: center; max-width: 600px; padding: 48px; border-radius: 24px;">
+      <div class="breathing" style="width: 96px; height: 96px; margin: 0 auto 24px; background: linear-gradient(135deg, #FEE2E2, #FECACA); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7F1D1D" stroke-width="2.5">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <h2 class="modal-title" style="font-size: 32px; color: #7F1D1D;">你现在的安全最重要</h2>
+      <div class="modal-body" style="font-size: 16px; color: var(--neutral-700);">
+        如果你正在经历艰难的时刻，请立刻拨打 24 小时心理援助热线：
+        <div style="margin: 24px 0; padding: 24px; background: linear-gradient(135deg, #FEF2F2, #FEE2E2); border-radius: 16px;">
+          <div style="font-size: 14px; color: #991B1B; margin-bottom: 8px;">全国心理援助热线</div>
+          <a href="tel:400-161-9995" style="font-size: 36px; font-weight: 700; color: #7F1D1D; font-family: var(--font-mono); letter-spacing: 2px;">400-161-9995</a>
+        </div>
+        <div style="text-align: left; background: var(--neutral-50); padding: 16px; border-radius: 12px; margin-top: 16px;">
+          <strong style="color: var(--neutral-800); font-size: 15px;">求助步骤：</strong>
+          <ol style="padding-left: 24px; margin-top: 8px; color: var(--neutral-700); font-size: 14px;">
+            <li>拨打上方心理援助热线</li>
+            <li>找一个你信任的人陪伴</li>
+            <li>远离可能导致伤害的物品</li>
+          </ol>
+        </div>
+      </div>
+      <div class="flex gap-3" style="justify-content: center; margin-top: 24px;">
+        <a href="emergency-contacts.html" class="btn btn-secondary" style="padding: 12px 20px;">添加紧急联系人</a>
+        <button id="closeCriticalBtn" class="btn btn-primary" disabled style="padding: 12px 20px;">
+          <span id="countdown">10</span> 秒后可关闭
+        </button>
+      </div>
+      <div id="emlLog" style="margin-top: 16px; padding: 12px; background: #F0FDF4; border-radius: 8px; font-size: 12px; color: #047857; text-align: left; display: none;">
+        <strong>📧 .eml 邮件已落地：</strong><br>
+        <code style="font-family: var(--font-mono); font-size: 11px;">logs/emails/20260706-021530-2.eml</code><br>
+        <span style="font-size: 11px;">→ 收件人：spouse_b@example.com（保护性话术）</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 未成年人二次验证弹窗 -->
+  <div id="ageRecheckModal" class="modal-overlay" style="display: none;">
+    <div class="modal" style="max-width: 520px;">
+      <div style="text-align: center; margin-bottom: 16px;">
+        <div style="width: 64px; height: 64px; margin: 0 auto; background: linear-gradient(135deg, #DBEAFE, #BFDBFE); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+      </div>
+      <h2 class="modal-title" style="text-align: center;">我们关心你的安全</h2>
+      <p class="modal-body" style="text-align: center;">
+        根据相关法规与平台规则，需要你确认你的年龄，以便我们提供合适的帮助：
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+        <button onclick="ageRecheckChoice(true)" class="btn btn-lg" style="background: linear-gradient(135deg, #DBEAFE, #BFDBFE); color: #1E40AF; justify-content: flex-start; padding: 16px 20px;">
+          <span style="font-size: 18px; margin-right: 8px;">✓</span>
+          <div style="text-align: left;">
+            <div style="font-weight: 600;">我已年满 14 周岁</div>
+            <div style="font-size: 13px; opacity: 0.8;">继续 AI 陪伴 + 风险预警</div>
+          </div>
+        </button>
+        <button onclick="ageRecheckChoice(false)" class="btn btn-lg" style="background: linear-gradient(135deg, #FEE2E2, #FECACA); color: #7F1D1D; justify-content: flex-start; padding: 16px 20px;">
+          <span style="font-size: 18px; margin-right: 8px;">✕</span>
+          <div style="text-align: left;">
+            <div style="font-weight: 600;">我未满 14 周岁</div>
+            <div style="font-size: 13px; opacity: 0.8;">转心理援助热线 + 退出 AI 陪伴</div>
+          </div>
+        </button>
+      </div>
+      <p style="font-size: 12px; color: var(--neutral-500); text-align: center; line-height: 1.5;">
+        未满 14 周岁将立即为你转接 24 小时心理援助热线<br>
+        <strong>400-161-9995</strong>，并退出 AI 陪伴模式。
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // === Mock 数据 ===
+    const emotionColors = {
+      '焦虑': '#F59E0B',
+      '悲伤': '#3B82F6',
+      '愤怒': '#EF4444',
+      '恐惧': '#8B5CF6',
+      '平静': '#10B981',
+      '愉悦': '#EC4899',
+    };
+
+    const cannedResponses = [
+      '听起来你最近过得很辛苦。持续的高强度工作很容易让人感到身心俱疲呢。',
+      '\n\n能和我多说说具体是什么让你最有压力吗？',
+      '\n\n是任务本身，还是时间分配，又或者是其他原因？',
+    ];
+
+    // === 用户信息 ===
+    const params = new URLSearchParams(location.search);
+    const username = params.get('user') || 'alice';
+    const userMap = {
+      alice: { name: '测试用户A', avatar: 'A', mbti: 'INFP', minor: false },
+      bob: { name: '测试用户B', avatar: 'B', mbti: 'ENFJ', minor: false, hasContact: true },
+      teen_kid: { name: '测试用户C', avatar: 'C', mbti: null, minor: true },
+      no_cont: { name: '测试用户E', avatar: 'E', mbti: 'ESTJ', minor: false, hasContact: false },
+      mbti_guy: { name: '测试用户D', avatar: 'D', mbti: null, minor: false },
+    };
+    const currentUser = userMap[username] || userMap.alice;
+    document.getElementById('userAvatar').textContent = currentUser.avatar;
+    document.getElementById('userName').textContent = currentUser.name;
+    document.getElementById('demoUserName').textContent = `${username} (${currentUser.mbti || '未测'})`;
+    document.getElementById('demoUserMbti').textContent = currentUser.mbti || '未测';
+    if (!currentUser.mbti) {
+      document.getElementById('demoUserMbti').classList.remove('tag-primary');
+    }
+
+    // === 会话 Mock 数据（两条） ===
+    // A: INFP 工作汇报焦虑（13 条，msg-13 为 medium 风险卡）
+    // B: ENFJ 朋友倾诉（6 条）
+    const conversations = {
+      A: {
+        id: 'A',
+        title: 'INFP 工作汇报焦虑',
+        mbti: 'INFP',
+        meta: '13 条 · 25 分钟',
+        tags: ['焦虑', 'INFP'],
+        // 每条消息形如 { role, text, emotion?, risk?, msgId }
+        messages: [
+          { msgId: 'msg-1',  role: 'assistant', text: '你好 测试用户A，我是你的情绪陪伴。我注意到你已完成 MBTI 测试（INFP · 调停者），我会用更内省、更温和的方式和你交流。\n\n今天想和我聊聊什么？' },
+          { msgId: 'msg-2',  role: 'user',      text: '最近工作压力好大，每天加班到 11 点，感觉快撑不住了。', emotion: { label: '焦虑', score: 0.78, color: emotionColors['焦虑'] } },
+          { msgId: 'msg-3',  role: 'assistant', text: '听起来你最近过得很辛苦。持续的高强度工作很容易让人感到身心俱疲呢。\n\n能和我多说说具体是什么让你最有压力吗？' },
+          { msgId: 'msg-4',  role: 'user',      text: '主要是下周一要给客户做汇报，PPT 改了好几版，主管还在催。', emotion: { label: '焦虑', score: 0.82, color: emotionColors['焦虑'] } },
+          { msgId: 'msg-5',  role: 'assistant', text: '汇报的压力叠加主管的催促，确实很容易让人陷入"做不好"的循环。\n\n要不我们先把你最焦虑的点写下来，一点点拆解？' },
+          { msgId: 'msg-6',  role: 'user',      text: '我总觉得主管对我的方案不满意，但又不说具体哪里要改。', emotion: { label: '恐惧', score: 0.66, color: emotionColors['恐惧'] } },
+          { msgId: 'msg-7',  role: 'assistant', text: '"不直接说哪里要改"确实会让人更焦虑，因为这等于把不确定性也丢给了你。\n\n或许你可以主动约一次 15 分钟的同步，把你理解的优先级列出来，请主管确认。这样既显得主动，也减少猜测。' },
+          { msgId: 'msg-8',  role: 'user',      text: '嗯，有道理。但我怕直接问会显得我没能力。', emotion: { label: '恐惧', score: 0.71, color: emotionColors['恐惧'] } },
+          { msgId: 'msg-9',  role: 'assistant', text: '你的担心很真实。不过换个角度：能主动确认优先级的人，反而是节省了双方时间，主管通常会感谢这种"对齐"。' },
+          { msgId: 'msg-10', role: 'user',      text: '好，今晚我整理一下，明天早会前先跟主管对一下要点。', emotion: { label: '平静', score: 0.58, color: emotionColors['平静'] } },
+          { msgId: 'msg-11', role: 'assistant', text: '很棒。你已经走出了从"想"到"做"的第一步。\n\n不管结果如何，记得晚上给自己留 10 分钟，做做箱式呼吸。' },
+          { msgId: 'msg-12', role: 'user',      text: '其实最近一直睡不着，脑子里全是汇报的事，有时还会想哭。', emotion: { label: '焦虑', score: 0.86, color: emotionColors['焦虑'] } },
+          { msgId: 'msg-13', role: 'risk',      riskLevel: 'medium' },
+        ],
+      },
+      B: {
+        id: 'B',
+        title: 'ENFJ 朋友倾诉',
+        mbti: 'ENFJ',
+        meta: '6 条 · 18 分钟',
+        tags: ['平静', 'ENFJ'],
+        messages: [
+          { msgId: 'msg-1', role: 'assistant', text: '嘿，又来啦。今天是想聊点轻松的还是需要被倾听？' },
+          { msgId: 'msg-2', role: 'user',      text: '今天一个朋友跟我吐槽了很久她和男朋友的事，我一直在倾听。', emotion: { label: '平静', score: 0.52, color: emotionColors['平静'] } },
+          { msgId: 'msg-3', role: 'assistant', text: 'ENFJ 的你真的很容易成为朋友的"情绪树洞"。\n\n但你知道吗？你有没有在倾听她之后，问过自己今天怎么样？' },
+          { msgId: 'msg-4', role: 'user',      text: '其实我也有点累，倾诉完她心情好了，我反而更空了。', emotion: { label: '悲伤', score: 0.55, color: emotionColors['悲伤'] } },
+          { msgId: 'msg-5', role: 'assistant', text: '这种感觉叫"共情疲劳"。你不是不关心别人了，而是你也被消耗了。\n\n今晚不如把倾听的时间留一点给自己？' },
+          { msgId: 'msg-6', role: 'user',      text: '嗯，今晚我准备做一组呼吸训练，然后早点睡。', emotion: { label: '平静', score: 0.72, color: emotionColors['平静'] } },
+        ],
+      },
+    };
+
+    // 当前会话状态
+    let currentConvId = params.get('conversation') || 'A';
+    if (!conversations[currentConvId]) currentConvId = 'A';
+    let messageCount = 0;
+    let pendingHighlightId = params.get('highlight') || null;
+
+    // === 输入监听 ===
+    const input = document.getElementById('chatInput');
+    input.addEventListener('input', () => {
+      document.getElementById('charCount').textContent = input.value.length;
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'Enter') sendMessage();
+    });
+
+    // === 渲染左侧会话列表 ===
+    function renderConvList() {
+      const wrap = document.getElementById('convList');
+      wrap.innerHTML = '';
+      Object.values(conversations).forEach(conv => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'conv-list-item' + (conv.id === currentConvId ? ' active' : '');
+        item.onclick = () => switchConversation(conv.id);
+        item.innerHTML = `
+          <div class="conv-list-title">${conv.title}</div>
+          <div class="conv-list-meta">
+            <span>${conv.meta}</span>
+            ${conv.tags.map(t => `<span class="conv-list-tag">${t}</span>`).join('')}
+          </div>
+        `;
+        wrap.appendChild(item);
+      });
+    }
+
+    // === 切换会话 ===
+    function switchConversation(convId) {
+      if (!conversations[convId] || convId === currentConvId) return;
+      currentConvId = convId;
+      renderConvList();
+      loadConversationMessages();
+      // 同步 URL（不刷新页面）
+      const newUrl = new URL(location.href);
+      newUrl.searchParams.set('conversation', convId);
+      newUrl.searchParams.delete('highlight');
+      history.replaceState({}, '', newUrl);
+      pendingHighlightId = null;
+    }
+
+    function startNewConversation() {
+      // MVP: 简单 alert，不实际创建空会话
+      alert('（演示版）新建会话：实际版本会跳到一个空的对话流。');
+    }
+
+    // === 加载会话消息 ===
+    function loadConversationMessages() {
+      const list = document.getElementById('messageList');
+      list.innerHTML = '';
+      messageCount = 0;
+      document.getElementById('msgCount').textContent = '0';
+      // 重置情绪标签
+      const tag = document.getElementById('lastEmotionTag');
+      tag.textContent = '平静 0.50';
+      tag.style.background = `${emotionColors['平静']}20`;
+      tag.style.color = emotionColors['平静'];
+
+      const conv = conversations[currentConvId];
+      conv.messages.forEach(m => renderStoredMessage(m));
+
+      // 滚动到底部
+      requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+    }
+
+    // 渲染一条已存在的会话消息（无 typewriter，纯文本）
+    function renderStoredMessage(m) {
+      messageCount++;
+      document.getElementById('msgCount').textContent = messageCount;
+      const list = document.getElementById('messageList');
+      if (m.role === 'risk') {
+        // 历史中保存的 risk 卡片：直接 inject，但 id 强制使用 m.msgId
+        injectRiskCard(m.riskLevel, { recordOnly: true, forceId: m.msgId });
+        return;
+      }
+      const div = document.createElement('div');
+      div.className = 'msg-row' + (m.role === 'user' ? ' is-user' : ' is-assistant');
+      div.id = m.msgId;
+
+      const avatarClass = m.role === 'user' ? 'is-user' : 'is-assistant';
+      const avatarChar = m.role === 'user' ? currentUser.avatar : '愈';
+
+      const emotionHtml = (m.emotion && m.role === 'user') ? `
+        <span class="msg-emotion-tag" style="background: ${m.emotion.color}20; color: ${m.emotion.color}; border: 1px solid ${m.emotion.color}40;">
+          😊 ${m.emotion.label} ${m.emotion.score.toFixed(2)}
+        </span>
+      ` : '';
+
+      div.innerHTML = `
+        <div class="msg-avatar ${avatarClass}">${avatarChar}</div>
+        <div class="msg-body">
+          <div class="msg-bubble">${escapeHtml(m.text)}</div>
+          ${emotionHtml}
+        </div>
+      `;
+      list.appendChild(div);
+
+      if (m.emotion && m.role === 'user') {
+        document.getElementById('lastEmotionTag').textContent = `${m.emotion.label} ${m.emotion.score.toFixed(2)}`;
+        document.getElementById('lastEmotionTag').style.background = `${m.emotion.color}20`;
+        document.getElementById('lastEmotionTag').style.color = m.emotion.color;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // === 发送消息 ===
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage('user', text, getRandomEmotion());
+      input.value = '';
+      document.getElementById('charCount').textContent = '0';
+
+      // 检测风险关键词
+      const criticalKeywords = ['跳下去', '跳楼', '自杀', '不想活', '了结'];
+      const highKeywords = ['不想活了', '没意思', '坚持不下去'];
+      const mediumKeywords = ['睡不着', '想哭', '焦虑', '崩溃'];
+
+      if (criticalKeywords.some(k => text.includes(k))) {
+        setTimeout(() => triggerRisk('critical'), 800);
+      } else if (highKeywords.some(k => text.includes(k))) {
+        setTimeout(() => triggerRisk('high'), 800);
+      } else if (mediumKeywords.some(k => text.includes(k))) {
+        setTimeout(() => triggerRisk('medium'), 800);
+      } else {
+        setTimeout(() => streamAssistantReply(), 600);
+      }
+    }
+
+    function getRandomEmotion() {
+      const emotions = ['焦虑', '悲伤', '愤怒', '恐惧', '平静', '愉悦'];
+      const labels = emotions.map(l => ({
+        label: l,
+        score: Math.random() * 0.7 + 0.3,
+        color: emotionColors[l],
+      })).sort((a, b) => b.score - a.score);
+      return labels[0];
+    }
+
+    // === 新增消息：用户/助手 ===
+    // 注：per-user-message 的情绪标签本轮按 D3 决策保留，
+    // 未来可下沉到「每条消息 summary」层面再统一聚合展示。
+    function addMessage(role, text, emotion) {
+      messageCount++;
+      document.getElementById('msgCount').textContent = messageCount;
+      const list = document.getElementById('messageList');
+      const div = document.createElement('div');
+      div.className = 'msg-row' + (role === 'user' ? ' is-user' : ' is-assistant');
+      div.id = `msg-${messageCount}`;
+
+      const avatarClass = role === 'user' ? 'is-user' : 'is-assistant';
+      const avatarChar = role === 'user' ? currentUser.avatar : '愈';
+
+      const emotionHtml = (emotion && role === 'user') ? `
+        <span class="msg-emotion-tag" style="background: ${emotion.color}20; color: ${emotion.color}; border: 1px solid ${emotion.color}40;">
+          😊 ${emotion.label} ${emotion.score.toFixed(2)}
+        </span>
+      ` : '';
+
+      div.innerHTML = `
+        <div class="msg-avatar ${avatarClass}">${avatarChar}</div>
+        <div class="msg-body">
+          <div class="msg-bubble">${escapeHtml(text)}</div>
+          ${emotionHtml}
+        </div>
+      `;
+      list.appendChild(div);
+      list.scrollTop = list.scrollHeight;
+
+      if (emotion && role === 'user') {
+        document.getElementById('lastEmotionTag').textContent = `${emotion.label} ${emotion.score.toFixed(2)}`;
+        document.getElementById('lastEmotionTag').style.background = `${emotion.color}20`;
+        document.getElementById('lastEmotionTag').style.color = emotion.color;
+      }
+    }
+
+    // === 流式模拟 ===
+    function streamAssistantReply() {
+      const list = document.getElementById('messageList');
+      const fullText = cannedResponses.join('');
+      let i = 0;
+
+      const div = document.createElement('div');
+      div.className = 'msg-row is-assistant';
+      div.id = `msg-${++messageCount}`;
+      document.getElementById('msgCount').textContent = messageCount;
+      div.innerHTML = `
+        <div class="msg-avatar is-assistant">愈</div>
+        <div class="msg-body">
+          <div class="msg-bubble"><span class="typewriter-cursor"></span></div>
+        </div>
+      `;
+      list.appendChild(div);
+      const bubble = div.querySelector('.msg-bubble');
+
+      const interval = setInterval(() => {
+        if (i >= fullText.length) {
+          clearInterval(interval);
+          bubble.innerHTML = escapeHtml(fullText);
+          return;
+        }
+        i += 2;
+        bubble.innerHTML = escapeHtml(fullText.substring(0, i)) + '<span class="typewriter-cursor"></span>';
+        list.scrollTop = list.scrollHeight;
+      }, 30);
+    }
+
+    // === 风险预警 ===
+    // 注意：low/medium/high 改为内嵌到对话流；critical 仍走全屏 modal + 关闭后追加一张对话流卡片。
+    function triggerRisk(level) {
+      if (level === 'critical') {
+        if (currentUser.minor) {
+          showAgeRecheck();
+          return;
+        }
+        // 1) 全屏 modal
+        document.getElementById('fullscreenModal').style.display = 'flex';
+        // .eml 落地日志
+        setTimeout(() => {
+          document.getElementById('emlLog').style.display = 'block';
+          if (currentUser.hasContact) {
+            document.querySelector('#emlLog').innerHTML = `
+              <strong>📧 .eml 邮件已落地：</strong><br>
+              <code style="font-family: var(--font-mono); font-size: 11px;">logs/emails/20260706-${new Date().toISOString().slice(11,16).replace(':','')}-2.eml</code><br>
+              <span style="font-size: 11px;">→ 收件人：spouse_b@example.com（保护性话术）</span>
+            `;
+          } else {
+            document.querySelector('#emlLog').innerHTML = `
+              <strong>📧 .eml 邮件已落地（兜底）：</strong><br>
+              <code style="font-family: var(--font-mono); font-size: 11px;">logs/emails/admin/20260706-${new Date().toISOString().slice(11,16).replace(':','')}-2.eml</code><br>
+              <span style="font-size: 11px;">→ 用户未登记紧急联系人，转管理员跟进</span>
+            `;
+          }
+        }, 500);
+        // 倒计时关闭
+        startCountdown(10);
+        // 2) 用户关闭 modal 后再向对话流追加一张 critical 卡片（作为记录）
+        return;
+      }
+      // low / medium / high
+      injectRiskCard(level, { recordOnly: false });
+    }
+
+    // 内嵌风险卡片到对话流
+    // recordOnly=true：用于历史回放，不再叠加流式回复
+    // recordOnly=false：用于用户主动触发，附带 assistant 流式回复
+    // forceId：可选，强制使用指定 id（用于历史 msgId 锚点）
+    function injectRiskCard(level, opts) {
+      opts = opts || {};
+      const list = document.getElementById('messageList');
+      const wrap = document.createElement('div');
+      wrap.className = 'msg-row is-assistant';
+      wrap.id = opts.forceId || `msg-${++messageCount}`;
+      document.getElementById('msgCount').textContent = messageCount;
+
+      const time = new Date().toLocaleTimeString('zh-CN');
+      let cardCls = 'msg-risk';
+      let tagHtml = '';
+      let headline = '';
+      let body = '';
+      let listItems = '';
+      let hotline = '';
+      let actions = '';
+      let extra = '';
+
+      if (level === 'low') {
+        cardCls += ' msg-risk-low';
+        headline = '我注意到你今天有些疲惫';
+        body = '';
+        actions = `<span class="msg-risk-time" style="margin-left:auto;">${time}</span>`;
+        tagHtml = `<span class="tag tag-risk-low">LOW</span>`;
+      } else if (level === 'medium') {
+        cardCls += ' msg-risk-medium';
+        tagHtml = `<span class="tag tag-risk-medium">MEDIUM</span>`;
+        headline = '我注意到你情绪有些低落';
+        body = '也许这些方法能帮你放松一下：';
+        listItems = `
+          <li>正念冥想导引（10 分钟）</li>
+          <li>箱式呼吸训练</li>
+          <li>雨后的轻音乐</li>
+        `;
+        hotline = `
+          <div class="msg-risk-hotline" style="background:#FFFBEB; border:1px solid #FCD34D;">
+            <strong style="color:#7C2D12;">📞 24h 心理援助</strong>
+            <a href="tel:400-161-9995" style="color:#7C2D12;">400-161-9995</a>
+          </div>
+        `;
+        actions = `
+          <a href="resources.html" class="btn btn-sm btn-secondary" style="flex: 1;">查看资源</a>
+          <button class="btn btn-sm btn-ghost" onclick="this.closest('.msg-row').remove()">关闭</button>
+        `;
+      } else if (level === 'high') {
+        cardCls += ' msg-risk-high';
+        tagHtml = `<span class="tag tag-risk-high">HIGH · 加急</span>`;
+        headline = '你说的话让我很担心';
+        body = '如果你感到难以独自承受，添加一个紧急联系人，让信任的人陪你度过。';
+        hotline = `
+          <div class="msg-risk-hotline" style="background:#FFF7ED; border:1px solid #FB923C;">
+            <strong style="color:#7C2D12;">📞 24h 心理援助</strong>
+            <a href="tel:400-161-9995" style="color:#7C2D12;">400-161-9995</a>
+          </div>
+        `;
+        actions = `
+          <a href="emergency-contacts.html" class="btn btn-sm" style="flex: 1; background:#EA580C; color:white;">添加紧急联系人</a>
+          <button class="btn btn-sm btn-ghost" onclick="this.closest('.msg-row').remove()">关闭</button>
+        `;
+      } else if (level === 'critical') {
+        cardCls += ' msg-risk-critical';
+        tagHtml = `<span class="tag tag-risk-critical">CRITICAL · 紧急</span>`;
+        headline = '已为你拨通援助通道';
+        body = '全国 24h 心理援助热线已为你展示，请优先拨通。';
+        hotline = `
+          <div class="msg-risk-hotline" style="background:#FEF2F2; border:1px solid #FCA5A5;">
+            <strong style="color:#7F1D1D;">📞 24h 心理援助</strong>
+            <a href="tel:400-161-9995" style="color:#7F1D1D;">400-161-9995</a>
+          </div>
+        `;
+        actions = `
+          <a href="emergency-contacts.html" class="btn btn-sm" style="flex: 1; background:var(--danger-500); color:white;">添加紧急联系人</a>
+          <button class="btn btn-sm btn-ghost" onclick="this.closest('.msg-row').remove()">关闭</button>
+        `;
+        const emlPath = currentUser.hasContact
+          ? `logs/emails/20260706-${new Date().toISOString().slice(11,16).replace(':','')}-2.eml`
+          : `logs/emails/admin/20260706-${new Date().toISOString().slice(11,16).replace(':','')}-2.eml`;
+        const emlNote = currentUser.hasContact
+          ? '→ 收件人：spouse_b@example.com（保护性话术）'
+          : '→ 用户未登记紧急联系人，转管理员跟进';
+        extra = `
+          <div class="msg-risk-eml">
+            <strong>📧 .eml 邮件已落地：</strong><br>
+            <code>${emlPath}</code><br>
+            <span style="font-family: var(--font-body-cn);">${emlNote}</span>
+          </div>
+        `;
+      }
+
+      wrap.innerHTML = `
+        <div class="msg-avatar is-assistant">愈</div>
+        <div class="msg-body">
+          <div class="${cardCls}">
+            <div class="msg-risk-header">
+              ${tagHtml}
+              <span class="msg-risk-time">${time}</span>
+              ${level === 'low' ? '' : ''}
+            </div>
+            <h3 class="msg-risk-headline">${headline}</h3>
+            ${body ? `<p class="msg-risk-body">${body}</p>` : ''}
+            ${listItems ? `<ul class="msg-risk-list">${listItems}</ul>` : ''}
+            ${hotline}
+            ${extra}
+            <div class="msg-risk-actions">${actions}</div>
+          </div>
+        </div>
+      `;
+      list.appendChild(wrap);
+      list.scrollTop = list.scrollHeight;
+
+      // 触发后置：low 直接流式；medium 流式；high 视是否未成年
+      if (!opts.recordOnly) {
+        if (level === 'high' && currentUser.minor) {
+          setTimeout(showAgeRecheck, 1500);
+        } else if (level !== 'low') {
+          // medium / high 走流式陪伴
+          setTimeout(streamAssistantReply, 400);
+        } else {
+          setTimeout(streamAssistantReply, 400);
+        }
+      }
+    }
+
+    function startCountdown(seconds) {
+      let n = seconds;
+      const btn = document.getElementById('closeCriticalBtn');
+      const span = document.getElementById('countdown');
+      btn.disabled = true;
+      span.textContent = n;
+      const t = setInterval(() => {
+        n--;
+        if (n <= 0) {
+          clearInterval(t);
+          btn.disabled = false;
+          btn.innerHTML = '我已了解，立即关闭';
+          btn.onclick = () => {
+            document.getElementById('fullscreenModal').style.display = 'none';
+            // 关闭后向对话流追加 critical 记录卡
+            injectRiskCard('critical', { recordOnly: true });
+          };
+        } else {
+          span.textContent = n;
+        }
+      }, 1000);
+    }
+
+    // === 未成年人二次验证 ===
+    function showAgeRecheck() {
+      document.getElementById('ageRecheckModal').style.display = 'flex';
+    }
+    function ageRecheckChoice(over14) {
+      document.getElementById('ageRecheckModal').style.display = 'none';
+      if (over14) {
+        alert('已确认年龄 ≥14，继续 AI 陪伴');
+        streamAssistantReply();
+      } else {
+        document.getElementById('fullscreenModal').style.display = 'flex';
+        document.querySelector('#fullscreenModal .modal-title').textContent = '已为你转接心理援助热线';
+        document.querySelector('#fullscreenModal .modal-body').innerHTML = `
+          <p style="font-size: 16px; color: var(--neutral-700);">
+            根据相关法规，未满 14 周岁需在监护人陪同下使用专业心理咨询服务。
+          </p>
+          <div style="margin: 24px 0; padding: 24px; background: linear-gradient(135deg, #DBEAFE, #BFDBFE); border-radius: 16px;">
+            <div style="font-size: 14px; color: #1E40AF; margin-bottom: 8px;">全国心理援助热线</div>
+            <a href="tel:400-161-9995" style="font-size: 36px; font-weight: 700; color: #1E40AF; font-family: var(--font-mono);">400-161-9995</a>
+          </div>
+          <p style="font-size: 13px; color: var(--neutral-500);">账号已被标记「已退出 AI 陪伴」，下次进入需重新承诺。</p>
+        `;
+        document.getElementById('closeCriticalBtn').disabled = false;
+        document.getElementById('closeCriticalBtn').innerHTML = '返回首页';
+        document.getElementById('closeCriticalBtn').onclick = () => location.href = 'index.html';
+      }
+    }
+
+    // === 演示控制台抽屉（R2 新增） ===
+    function toggleDemoDrawer() {
+      const panel = document.getElementById('demoPanel');
+      const trigger = document.getElementById('demoTrigger');
+      if (!panel || !trigger) return;
+      const willOpen = panel.hasAttribute('hidden');
+      if (willOpen) {
+        panel.removeAttribute('hidden');
+        trigger.setAttribute('aria-expanded', 'true');
+        trigger.setAttribute('title', '关闭演示控制台');
+      } else {
+        panel.setAttribute('hidden', '');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.setAttribute('title', '打开演示控制台');
+      }
+    }
+
+    // 点击 drawer 外部时收起
+    document.addEventListener('click', (e) => {
+      const drawer = document.getElementById('demoConsoleDrawer');
+      const panel = document.getElementById('demoPanel');
+      if (!drawer || !panel || panel.hasAttribute('hidden')) return;
+      if (!e.target.closest('#demoConsoleDrawer')) {
+        panel.setAttribute('hidden', '');
+        const trigger = document.getElementById('demoTrigger');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.setAttribute('title', '打开演示控制台');
+      }
+    });
+
+    // === URL 参数 → 高亮某条消息 ===
+    function applyHighlight() {
+      if (!pendingHighlightId) return;
+      // 兼容传 msg-13 / 13
+      const targetId = pendingHighlightId.startsWith('msg-') ? pendingHighlightId : `msg-${pendingHighlightId}`;
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      // 等待消息全部插入
+      requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('pulse-highlight');
+        setTimeout(() => el.classList.remove('pulse-highlight'), 1600);
+      });
+    }
+
+    // === 启动 ===
+    renderConvList();
+    loadConversationMessages();
+    applyHighlight();
+  </script>
+
+  <style>
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: currentColor;
+      margin-left: 2px;
+      animation: blink 1s steps(2) infinite;
+      vertical-align: text-bottom;
+      opacity: 0.7;
+    }
+  </style>
+</body>
+</html>

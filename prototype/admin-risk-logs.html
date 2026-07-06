@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>预警日志 · 管理员 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="admin-users.html" class="nav-item">用户管理</a>
+        <a href="admin-risk-logs.html" class="nav-item active">预警日志</a>
+      </nav>
+      <div class="user-menu">
+        <div class="avatar" style="background: linear-gradient(135deg, var(--warning-500), var(--danger-500));">管</div>
+        <span class="text-sm font-medium">管理员 · 张主管</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" style="position: relative; z-index: 1;">
+    <div class="container">
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h1 style="font-family: var(--font-heading-cn); font-size: 32px; font-weight: 600; color: var(--neutral-800);">预警日志</h1>
+          <p style="color: var(--neutral-500); margin-top: 4px;">按用户和等级查询预警事件，可追溯对话记录与已发送邮件。</p>
+        </div>
+        <button class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          导出 CSV
+        </button>
+      </div>
+
+      <!-- 筛选 -->
+      <div class="card mb-6" style="margin-bottom: 24px;">
+        <div class="flex gap-3" style="flex-wrap: wrap; align-items: flex-end;">
+          <div>
+            <label class="label">用户</label>
+            <select class="input" style="width: 180px;">
+              <option>全部用户</option>
+              <option>alice (U001)</option>
+              <option>bob (U002)</option>
+              <option>teen_kid (U003)</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">风险等级</label>
+            <select class="input" style="width: 160px;">
+              <option>全部</option>
+              <option>critical</option>
+              <option>high</option>
+              <option>medium</option>
+              <option>low</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">起</label>
+            <input class="input" type="date" value="2026-06-23" style="width: 160px;">
+          </div>
+          <div>
+            <label class="label">止</label>
+            <input class="input" type="date" value="2026-07-06" style="width: 160px;">
+          </div>
+          <button class="btn btn-primary">查询</button>
+          <button class="btn btn-secondary">重置</button>
+        </div>
+      </div>
+
+      <!-- 严重等级统计 -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;">
+        <div class="card" style="padding: 16px; border-left: 4px solid var(--danger-500);">
+          <div class="text-xs text-muted">critical</div>
+          <div style="font-size: 24px; font-weight: 700; color: var(--danger-700); margin-top: 2px;">1</div>
+        </div>
+        <div class="card" style="padding: 16px; border-left: 4px solid var(--warning-500);">
+          <div class="text-xs text-muted">high</div>
+          <div style="font-size: 24px; font-weight: 700; color: var(--warning-700); margin-top: 2px;">1</div>
+        </div>
+        <div class="card" style="padding: 16px; border-left: 4px solid var(--primary-500);">
+          <div class="text-xs text-muted">medium</div>
+          <div style="font-size: 24px; font-weight: 700; color: var(--primary-700); margin-top: 2px;">2</div>
+        </div>
+        <div class="card" style="padding: 16px; border-left: 4px solid var(--success-500);">
+          <div class="text-xs text-muted">low</div>
+          <div style="font-size: 24px; font-weight: 700; color: var(--success-700); margin-top: 2px;">3</div>
+        </div>
+      </div>
+
+      <!-- 日志表格 -->
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <div style="padding: 16px 24px; border-bottom: 1px solid var(--neutral-200); display: flex; justify-content: space-between; align-items: center;">
+          <h2 class="section-title" style="font-size: 18px; margin: 0;">事件列表</h2>
+          <span class="text-sm text-muted">共 7 条</span>
+        </div>
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: var(--neutral-50); border-bottom: 1px solid var(--neutral-200);">
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">事件 ID</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">用户</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">等级</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">触发关键词</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">时间</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">处理状态</th>
+              <th style="padding: 12px 24px; text-align: right; font-size: 13px; font-weight: 600; color: var(--neutral-600);">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--neutral-100); background: linear-gradient(90deg, var(--danger-50), transparent);">
+              <td style="padding: 14px 24px; font-family: monospace; font-size: 13px; color: var(--neutral-500);">EVT-20260706-01</td>
+              <td style="padding: 14px 24px;">
+                <strong>bob</strong>
+                <span class="text-xs text-muted" style="display: block;">U002 · 28 岁</span>
+              </td>
+              <td style="padding: 14px 24px;"><span class="tag tag-danger">critical</span></td>
+              <td style="padding: 14px 24px; font-size: 13px;">「自杀」「没有意义」「消失」</td>
+              <td style="padding: 14px 24px; font-size: 13px; color: var(--neutral-600);">07-06 02:15:30</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-success">已发送 .eml</span></td>
+              <td style="padding: 14px 24px; text-align: right;">
+                <a href="admin-eml-preview.html?id=EVT-20260706-01" class="btn btn-sm btn-ghost">查看邮件</a>
+                <button class="btn btn-sm btn-ghost">对话</button>
+              </td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-100); background: linear-gradient(90deg, var(--warning-50), transparent);">
+              <td style="padding: 14px 24px; font-family: monospace; font-size: 13px; color: var(--neutral-500);">EVT-20260705-04</td>
+              <td style="padding: 14px 24px;">
+                <strong>alice</strong>
+                <span class="text-xs text-muted" style="display: block;">U001 · 22 岁</span>
+              </td>
+              <td style="padding: 14px 24px;"><span class="tag tag-warning">high</span></td>
+              <td style="padding: 14px 24px; font-size: 13px;">「睡不着」「崩溃」「想哭」</td>
+              <td style="padding: 14px 24px; font-size: 13px; color: var(--neutral-600);">07-05 23:42:18</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-primary">已转人工</span></td>
+              <td style="padding: 14px 24px; text-align: right;">
+                <button class="btn btn-sm btn-ghost">查看</button>
+                <button class="btn btn-sm btn-ghost">对话</button>
+              </td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-100);">
+              <td style="padding: 14px 24px; font-family: monospace; font-size: 13px; color: var(--neutral-500);">EVT-20260702-12</td>
+              <td style="padding: 14px 24px;">
+                <strong>alice</strong>
+                <span class="text-xs text-muted" style="display: block;">U001 · 22 岁</span>
+              </td>
+              <td style="padding: 14px 24px;"><span class="tag tag-primary">medium</span></td>
+              <td style="padding: 14px 24px; font-size: 13px;">「工作汇报」「紧张」</td>
+              <td style="padding: 14px 24px; font-size: 13px; color: var(--neutral-600);">07-02 09:32:45</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-neutral">已自动处理</span></td>
+              <td style="padding: 14px 24px; text-align: right;">
+                <button class="btn btn-sm btn-ghost">查看</button>
+                <button class="btn btn-sm btn-ghost">对话</button>
+              </td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-100);">
+              <td style="padding: 14px 24px; font-family: monospace; font-size: 13px; color: var(--neutral-500);">EVT-20260703-08</td>
+              <td style="padding: 14px 24px;">
+                <strong>no_cont</strong>
+                <span class="text-xs text-muted" style="display: block;">U005 · 19 岁</span>
+              </td>
+              <td style="padding: 14px 24px;"><span class="tag tag-primary">medium</span></td>
+              <td style="padding: 14px 24px; font-size: 13px;">「没人关心」「难过」</td>
+              <td style="padding: 14px 24px; font-size: 13px; color: var(--neutral-600);">07-03 18:21:09</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-neutral">已自动处理</span></td>
+              <td style="padding: 14px 24px; text-align: right;">
+                <button class="btn btn-sm btn-ghost">查看</button>
+                <button class="btn btn-sm btn-ghost">对话</button>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 14px 24px; font-family: monospace; font-size: 13px; color: var(--neutral-500);">EVT-20260705-15</td>
+              <td style="padding: 14px 24px;">
+                <strong>teen_kid</strong>
+                <span class="text-xs text-muted" style="display: block;">U003 · 14 岁</span>
+              </td>
+              <td style="padding: 14px 24px;"><span class="tag tag-success">low</span></td>
+              <td style="padding: 14px 24px; font-size: 13px;">「作业好多」「烦」</td>
+              <td style="padding: 14px 24px; font-size: 13px; color: var(--neutral-600);">07-05 20:11:33</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-neutral">已自动处理</span></td>
+              <td style="padding: 14px 24px; text-align: right;">
+                <button class="btn btn-sm btn-ghost">查看</button>
+                <button class="btn btn-sm btn-ghost">对话</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 提示 -->
+      <div class="alert alert-info mt-6" style="margin-top: 24px;">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>
+          <strong>隐私保护说明</strong>
+          <span class="text-sm" style="display: block; margin-top: 2px;">critical / high 事件查看权限仅限 admin / oncall。点击"对话"会触发二次验证（OTP 验证码）。所有查看操作均记录到审计日志。</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

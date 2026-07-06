@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>紧急联系人 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="chat.html" class="nav-item">对话</a>
+        <a href="resources.html" class="nav-item">资源</a>
+        <a href="emotion-archive.html" class="nav-item">档案</a>
+        <a href="profile.html" class="nav-item active">个人中心</a>
+      </nav>
+      <div class="user-menu">
+        <div class="avatar">A</div>
+        <span class="text-sm font-medium">测试用户A</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" style="position: relative; z-index: 1;">
+    <div class="container">
+      <div style="max-width: 800px; margin: 0 auto;">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h1 style="font-family: var(--font-heading-cn); font-size: 28px; font-weight: 600; color: var(--neutral-800);">紧急联系人</h1>
+            <p style="color: var(--neutral-500); margin-top: 4px;">最多添加 3 名。当系统识别到 critical 风险时，会向你的联系人发送保护性关怀提醒（不含聊天内容）。</p>
+          </div>
+          <a href="profile.html" class="btn btn-ghost">返回</a>
+        </div>
+
+        <div class="alert alert-info mb-6">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <strong>当前已添加 <span id="contactCount">2</span> / 3 名</strong>
+            <span class="text-sm" style="display: block; margin-top: 2px;">邮箱为必填项（用于接收保护性邮件）</span>
+          </div>
+        </div>
+
+        <!-- 联系人列表 -->
+        <div id="contactList" style="display: grid; gap: 12px; margin-bottom: 24px;">
+          <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 16px;">
+            <div class="avatar" style="width: 48px; height: 48px; font-size: 18px;">妈</div>
+            <div style="flex: 1;">
+              <div style="font-weight: 600; font-size: 16px;">妈妈</div>
+              <div class="text-sm text-muted">父母 · mom_alice@example.com · 13800000001</div>
+            </div>
+            <button class="btn btn-sm btn-ghost" onclick="editContact(this)">编辑</button>
+            <button class="btn btn-sm btn-ghost" onclick="deleteContact(this, '妈妈')" style="color: var(--danger-500);">删除</button>
+          </div>
+          <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 16px;">
+            <div class="avatar" style="width: 48px; height: 48px; font-size: 18px; background: linear-gradient(135deg, var(--accent-400), var(--accent-600));">李</div>
+            <div style="flex: 1;">
+              <div style="font-weight: 600; font-size: 16px;">小李</div>
+              <div class="text-sm text-muted">朋友 · xiaoli@example.com · 13900000002</div>
+            </div>
+            <button class="btn btn-sm btn-ghost" onclick="editContact(this)">编辑</button>
+            <button class="btn btn-sm btn-ghost" onclick="deleteContact(this, '小李')" style="color: var(--danger-500);">删除</button>
+          </div>
+        </div>
+
+        <button id="addBtn" class="btn btn-primary btn-lg w-full" onclick="addContact()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          添加紧急联系人
+        </button>
+
+        <!-- 联系表单模态框 -->
+        <div id="contactModal" class="modal-overlay" style="display: none;">
+          <div class="modal modal-lg">
+            <h2 class="modal-title" id="modalTitle">添加紧急联系人</h2>
+            <form id="contactForm">
+              <div class="form-group">
+                <label class="label" for="name">姓名 <span style="color: var(--danger-500);">*</span></label>
+                <input id="name" class="input" type="text" placeholder="如：妈妈、张老师" maxlength="20" required>
+              </div>
+              <div class="form-group">
+                <label class="label" for="relation">关系 <span style="color: var(--danger-500);">*</span></label>
+                <select id="relation" class="input" required>
+                  <option value="">请选择</option>
+                  <option value="父母">父母</option>
+                  <option value="配偶">配偶</option>
+                  <option value="朋友">朋友</option>
+                  <option value="同事">同事</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="label" for="email">邮箱 <span style="color: var(--danger-500);">*</span></label>
+                <input id="email" class="input" type="email" placeholder="example@email.com" required>
+                <span class="text-xs text-muted">用于接收保护性关怀邮件（不会发送聊天内容）</span>
+              </div>
+              <div class="form-group">
+                <label class="label" for="phone">手机（选填）</label>
+                <input id="phone" class="input" type="tel" placeholder="11 位手机号" maxlength="11">
+              </div>
+              <div class="modal-footer mt-6">
+                <button type="button" class="btn btn-ghost" onclick="closeModal()">取消</button>
+                <button type="submit" class="btn btn-primary">保存</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let count = 2;
+
+    function updateCount() {
+      document.getElementById('contactCount').textContent = count;
+      const addBtn = document.getElementById('addBtn');
+      if (count >= 3) {
+        addBtn.disabled = true;
+        addBtn.innerHTML = '已达上限（最多 3 名）';
+      } else {
+        addBtn.disabled = false;
+        addBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> 添加紧急联系人';
+      }
+    }
+
+    function addContact() {
+      document.getElementById('modalTitle').textContent = '添加紧急联系人';
+      document.getElementById('contactForm').reset();
+      document.getElementById('contactModal').style.display = 'flex';
+    }
+
+    function editContact(btn) {
+      const card = btn.closest('.card');
+      const name = card.querySelector('div[style*="font-weight: 600"]').textContent;
+      document.getElementById('modalTitle').textContent = '编辑联系人';
+      document.getElementById('name').value = name;
+      document.getElementById('contactModal').style.display = 'flex';
+    }
+
+    function deleteContact(btn, name) {
+      if (confirm(`确定删除「${name}」吗？此操作不可撤销。`)) {
+        btn.closest('.card').remove();
+        count--;
+        updateCount();
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('contactModal').style.display = 'none';
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('保存成功（演示）');
+      closeModal();
+    });
+  </script>
+</body>
+</html>

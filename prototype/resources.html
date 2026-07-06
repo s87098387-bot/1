@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>愈疗资源 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="chat.html" class="nav-item">对话</a>
+        <a href="resources.html" class="nav-item active">资源</a>
+        <a href="emotion-archive.html" class="nav-item">档案</a>
+        <a href="profile.html" class="nav-item">个人中心</a>
+      </nav>
+      <div class="user-menu">
+        <div class="avatar">A</div>
+        <span class="text-sm font-medium">测试用户A</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" style="position: relative; z-index: 1;">
+    <div class="container">
+      <!-- 标题 + 搜索 -->
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h1 style="font-family: var(--font-heading-cn); font-size: 32px; font-weight: 600; color: var(--neutral-800);">愈疗资源</h1>
+          <p style="color: var(--neutral-500); margin-top: 4px;">精选音乐、冥想、文章、呼吸训练，陪你度过每一个情绪时刻</p>
+        </div>
+        <div style="width: 280px;">
+          <input class="input" placeholder="搜索资源..." style="padding-left: 40px; background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2371717A%22 stroke-width=%222%22><circle cx=%2211%22 cy=%2211%22 r=%228%22/><line x1=%2221%22 y1=%2221%22 x2=%2216.65%22 y2=%2216.65%22/></svg>'); background-repeat: no-repeat; background-position: 14px center;">
+        </div>
+      </div>
+
+      <!-- Tab 切换 -->
+      <div class="flex gap-2 mb-6" style="border-bottom: 1px solid var(--neutral-200); padding-bottom: 0;">
+        <button class="tab active" data-type="all" style="padding: 12px 20px; background: var(--primary-500); color: white; border-radius: 8px 8px 0 0; font-weight: 500;">全部 (8)</button>
+        <button class="tab" data-type="music" style="padding: 12px 20px; background: transparent; color: var(--neutral-600); font-weight: 500;">音乐 (3)</button>
+        <button class="tab" data-type="meditation" style="padding: 12px 20px; background: transparent; color: var(--neutral-600); font-weight: 500;">冥想 (2)</button>
+        <button class="tab" data-type="article" style="padding: 12px 20px; background: transparent; color: var(--neutral-600); font-weight: 500;">文章 (2)</button>
+        <button class="tab" data-type="breathing" style="padding: 12px 20px; background: transparent; color: var(--neutral-600); font-weight: 500;">呼吸训练 (1)</button>
+      </div>
+
+      <!-- 资源网格 -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+        <!-- 音乐 1 -->
+        <a href="resource-detail.html?id=1" class="card" style="text-decoration: none; color: inherit; padding: 0; overflow: hidden;">
+          <div style="height: 140px; background: linear-gradient(135deg, #22D3EE, #0891B2); display: flex; align-items: center; justify-content: center; position: relative;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: rgba(255,255,255,0.9); border-radius: 9999px; font-size: 11px; font-weight: 600; color: var(--primary-700);">音乐</span>
+          </div>
+          <div style="padding: 16px;">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 6px;">雨后的轻音乐</h3>
+            <p style="font-size: 13px; color: var(--neutral-500); margin-bottom: 8px; line-height: 1.5;">柔和钢琴与自然雨声，陪伴你的睡前时光。</p>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-muted">180 秒</span>
+              <div class="flex gap-1"><span class="tag tag-primary">平静</span><span class="tag tag-primary">睡眠</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 音乐 2 -->
+        <a href="resource-detail.html?id=2" class="card" style="text-decoration: none; color: inherit; padding: 0; overflow: hidden;">
+          <div style="height: 140px; background: linear-gradient(135deg, #67E8F9, #22D3EE); display: flex; align-items: center; justify-content: center; position: relative;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M2 12h2a4 4 0 0 1 4-4 4 4 0 0 1 4 4v6M18 8a4 4 0 0 1 4 4v0M22 12h-2"/></svg>
+            <span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: rgba(255,255,255,0.9); border-radius: 9999px; font-size: 11px; font-weight: 600; color: var(--primary-700);">音乐</span>
+          </div>
+          <div style="padding: 16px;">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 6px;">海浪白噪音</h3>
+            <p style="font-size: 13px; color: var(--neutral-500); margin-bottom: 8px; line-height: 1.5;">循环海浪声，帮助专注与冥想。</p>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-muted">600 秒</span>
+              <div class="flex gap-1"><span class="tag tag-primary">平静</span><span class="tag tag-primary">专注</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 音乐 3 -->
+        <a href="resource-detail.html?id=3" class="card" style="text-decoration: none; color: inherit; padding: 0; overflow: hidden;">
+          <div style="height: 140px; background: linear-gradient(135deg, #10B981, #6EE7B7); display: flex; align-items: center; justify-content: center; position: relative;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M5 19l4-4M15 9l4-4"/></svg>
+            <span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: rgba(255,255,255,0.9); border-radius: 9999px; font-size: 11px; font-weight: 600; color: var(--success-700);">音乐</span>
+          </div>
+          <div style="padding: 16px;">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 6px;">森林清晨</h3>
+            <p style="font-size: 13px; color: var(--neutral-500); margin-bottom: 8px; line-height: 1.5;">鸟鸣与晨雾，营造宁静的清晨氛围。</p>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-muted">300 秒</span>
+              <div class="flex gap-1"><span class="tag tag-accent">愉悦</span><span class="tag tag-primary">平静</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 冥想 1 -->
+        <a href="resource-detail.html?id=4" class="card" style="text-decoration: none; color: inherit; padding: 0; overflow: hidden;">
+          <div style="height: 140px; background: linear-gradient(135deg, #8B5CF6, #C4B5FD); display: flex; align-items: center; justify-content: center; position: relative;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: rgba(255,255,255,0.9); border-radius: 9999px; font-size: 11px; font-weight: 600; color: var(--accent-700);">冥想</span>
+          </div>
+          <div style="padding: 16px;">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 6px;">正念冥想导引</h3>
+            <p style="font-size: 13px; color: var(--neutral-500); margin-bottom: 8px; line-height: 1.5;">10 分钟引导冥想，帮助你回到当下。</p>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-muted">600 秒</span>
+              <div class="flex gap-1"><span class="tag tag-warning">焦虑</span><span class="tag tag-accent">抑郁</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 冥想 2 -->
+        <a href="resource-detail.html?id=5" class="card" style="text-decoration: none; color: inherit; padding: 0; overflow: hidden;">
+          <div style="height: 140px; background: linear-gradient(135deg, #A78BFA, #DDD6FE); display: flex; align-items: center; justify-content: center; position: relative;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: rgba(255,255,255,0.9); border-radius: 9999px; font-size: 11px; font-weight: 600; color: var(--accent-700);">冥想</span>
+          </div>
+          <div style="padding: 16px;">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 6px;">身体扫描冥想</h3>
+            <p style="font-size: 13px; color: var(--neutral-500); margin-bottom: 8px; line-height: 1.5;">15 分钟全身扫描，放松每个部位。</p>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-muted">900 秒</span>
+              <div class="flex gap-1"><span class="tag tag-warning">焦虑</span><span class="tag tag-primary">睡眠</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 文章 1 -->
+        <a href="resource-detail.html?id=6" class="card" style="text-decoration: none; color: inherit; padding: 0; overflow: hidden;">
+          <div style="height: 140px; background: linear-gradient(135deg, #F59E0B, #FCD34D); display: flex; align-items: center; justify-content: center; position: relative;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: rgba(255,255,255,0.9); border-radius: 9999px; font-size: 11px; font-weight: 600; color: var(--warning-700);">文章</span>
+          </div>
+          <div style="padding: 16px;">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 6px;">焦虑情绪自助指南</h3>
+            <p style="font-size: 13px; color: var(--neutral-500); margin-bottom: 8px; line-height: 1.5;">实用四步自助缓解焦虑。</p>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-muted">5 分钟阅读</span>
+              <div class="flex gap-1"><span class="tag tag-warning">焦虑</span><span class="tag tag-success">正念</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 文章 2 -->
+        <a href="resource-detail.html?id=7" class="card" style="text-decoration: none; color: inherit; padding: 0; overflow: hidden;">
+          <div style="height: 140px; background: linear-gradient(135deg, #EC4899, #F9A8D4); display: flex; align-items: center; justify-content: center; position: relative;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: rgba(255,255,255,0.9); border-radius: 9999px; font-size: 11px; font-weight: 600; color: #BE185D;">文章</span>
+          </div>
+          <div style="padding: 16px;">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 6px;">如何与抑郁相处</h3>
+            <p style="font-size: 13px; color: var(--neutral-500); margin-bottom: 8px; line-height: 1.5;">一份温和的抑郁陪伴指南。</p>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-muted">8 分钟阅读</span>
+              <div class="flex gap-1"><span class="tag tag-accent">抑郁</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 呼吸训练 -->
+        <a href="resource-detail.html?id=8" class="card" style="text-decoration: none; color: inherit; padding: 0; overflow: hidden;">
+          <div style="height: 140px; background: linear-gradient(135deg, #10B981, #22D3EE); display: flex; align-items: center; justify-content: center; position: relative; animation: breathing 3s ease-in-out infinite;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><circle cx="12" cy="12" r="4"/></svg>
+            <span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: rgba(255,255,255,0.9); border-radius: 9999px; font-size: 11px; font-weight: 600; color: var(--success-700);">呼吸</span>
+          </div>
+          <div style="padding: 16px;">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 6px;">箱式呼吸训练</h3>
+            <p style="font-size: 13px; color: var(--neutral-500); margin-bottom: 8px; line-height: 1.5;">4-4-4-4 节奏，用于平复紧张情绪。</p>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-muted">240 秒</span>
+              <div class="flex gap-1"><span class="tag tag-warning">焦虑</span><span class="tag tag-warning">惊恐</span></div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => {
+          t.style.background = 'transparent';
+          t.style.color = 'var(--neutral-600)';
+          t.classList.remove('active');
+        });
+        tab.style.background = 'var(--primary-500)';
+        tab.style.color = 'white';
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>用户管理 · 管理员 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="admin-users.html" class="nav-item active">用户管理</a>
+        <a href="admin-risk-logs.html" class="nav-item">预警日志</a>
+      </nav>
+      <div class="user-menu">
+        <div class="avatar" style="background: linear-gradient(135deg, var(--warning-500), var(--danger-500));">管</div>
+        <span class="text-sm font-medium">管理员 · 张主管</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" style="position: relative; z-index: 1;">
+    <div class="container">
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h1 style="font-family: var(--font-heading-cn); font-size: 32px; font-weight: 600; color: var(--neutral-800);">用户管理</h1>
+          <p style="color: var(--neutral-500); margin-top: 4px;">查询用户、查看 MBTI / 风险状态、停用账号。所有操作记录到审计日志。</p>
+        </div>
+      </div>
+
+      <!-- 筛选 + 搜索 -->
+      <div class="card mb-6" style="margin-bottom: 24px;">
+        <div class="flex gap-3" style="flex-wrap: wrap;">
+          <input class="input" placeholder="搜索用户名 / UID..." style="flex: 1; min-width: 240px; padding-left: 40px; background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2371717A%22 stroke-width=%222%22><circle cx=%2211%22 cy=%2211%22 r=%228%22/><line x1=%2221%22 y1=%2221%22 x2=%2216.65%22 y2=%2216.65%22/></svg>'); background-repeat: no-repeat; background-position: 14px center;">
+          <select class="input" style="width: 160px;">
+            <option>全部状态</option>
+            <option>活跃</option>
+            <option>已停用</option>
+          </select>
+          <select class="input" style="width: 160px;">
+            <option>全部 MBTI</option>
+            <option>已完成</option>
+            <option>未完成</option>
+          </select>
+          <button class="btn btn-secondary">重置</button>
+          <button class="btn btn-primary">查询</button>
+        </div>
+      </div>
+
+      <!-- 统计 -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;">
+        <div class="card" style="padding: 20px;">
+          <div class="text-sm text-muted">总用户数</div>
+          <div style="font-size: 28px; font-weight: 700; color: var(--neutral-800); margin-top: 4px;">5</div>
+        </div>
+        <div class="card" style="padding: 20px;">
+          <div class="text-sm text-muted">活跃用户</div>
+          <div style="font-size: 28px; font-weight: 700; color: var(--success-700); margin-top: 4px;">4</div>
+        </div>
+        <div class="card" style="padding: 20px;">
+          <div class="text-sm text-muted">MBTI 完成</div>
+          <div style="font-size: 28px; font-weight: 700; color: var(--primary-700); margin-top: 4px;">4 / 5</div>
+        </div>
+        <div class="card" style="padding: 20px;">
+          <div class="text-sm text-muted">近 7 日风险事件</div>
+          <div style="font-size: 28px; font-weight: 700; color: var(--warning-700); margin-top: 4px;">2</div>
+        </div>
+      </div>
+
+      <!-- 用户列表 -->
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <div style="padding: 16px 24px; border-bottom: 1px solid var(--neutral-200); display: flex; justify-content: space-between; align-items: center;">
+          <h2 class="section-title" style="font-size: 18px; margin: 0;">用户列表（5）</h2>
+          <span class="text-sm text-muted">共 5 条</span>
+        </div>
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: var(--neutral-50); border-bottom: 1px solid var(--neutral-200);">
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">UID</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">用户名</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">年龄</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">MBTI</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">最近风险</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">注册时间</th>
+              <th style="padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 600; color: var(--neutral-600);">状态</th>
+              <th style="padding: 12px 24px; text-align: right; font-size: 13px; font-weight: 600; color: var(--neutral-600);">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--neutral-100);">
+              <td style="padding: 14px 24px; font-family: monospace; font-size: 13px; color: var(--neutral-500);">U001</td>
+              <td style="padding: 14px 24px;">
+                <div class="flex items-center gap-2">
+                  <div class="avatar" style="width: 32px; height: 32px; font-size: 13px;">A</div>
+                  <strong>alice</strong>
+                </div>
+              </td>
+              <td style="padding: 14px 24px;">22</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-primary">INFP</span></td>
+              <td style="padding: 14px 24px;"><span class="tag tag-warning">medium</span> · 07-02</td>
+              <td style="padding: 14px 24px; font-size: 13px; color: var(--neutral-600);">2026-06-15</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-success">活跃</span></td>
+              <td style="padding: 14px 24px; text-align: right;">
+                <button class="btn btn-sm btn-ghost">查看</button>
+                <button class="btn btn-sm btn-ghost" style="color: var(--danger-500);">停用</button>
+              </td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-100); background: linear-gradient(90deg, var(--danger-50), transparent);">
+              <td style="padding: 14px 24px; font-family: monospace; font-size: 13px; color: var(--neutral-500);">U002</td>
+              <td style="padding: 14px 24px;">
+                <div class="flex items-center gap-2">
+                  <div class="avatar" style="width: 32px; height: 32px; font-size: 13px; background: linear-gradient(135deg, var(--danger-400), var(--danger-600));">B</div>
+                  <strong>bob</strong>
+                  <span class="tag tag-danger" style="font-size: 10px;">⚠ 重点关注</span>
+                </div>
+              </td>
+              <td style="padding: 14px 24px;">28</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-primary">ENTJ</span></td>
+              <td style="padding: 14px 24px;"><span class="tag tag-danger">critical</span> · 07-06</td>
+              <td style="padding: 14px 24px; font-size: 13px; color: var(--neutral-600);">2026-06-20</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-success">活跃</span></td>
+              <td style="padding: 14px 24px; text-align: right;">
+                <button class="btn btn-sm btn-ghost">查看</button>
+                <button class="btn btn-sm btn-ghost" style="color: var(--danger-500);">停用</button>
+              </td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-100);">
+              <td style="padding: 14px 24px; font-family: monospace; font-size: 13px; color: var(--neutral-500);">U003</td>
+              <td style="padding: 14px 24px;">
+                <div class="flex items-center gap-2">
+                  <div class="avatar" style="width: 32px; height: 32px; font-size: 13px; background: linear-gradient(135deg, var(--accent-400), var(--accent-600));">少</div>
+                  <strong>teen_kid</strong>
+                  <span class="tag tag-warning" style="font-size: 10px;">未成年</span>
+                </div>
+              </td>
+              <td style="padding: 14px 24px;">14</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-primary">ISFJ</span></td>
+              <td style="padding: 14px 24px;"><span class="tag tag-success">low</span> · 07-05</td>
+              <td style="padding: 14px 24px; font-size: 13px; color: var(--neutral-600);">2026-07-01</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-success">活跃</span></td>
+              <td style="padding: 14px 24px; text-align: right;">
+                <button class="btn btn-sm btn-ghost">查看</button>
+                <button class="btn btn-sm btn-ghost" style="color: var(--danger-500);">停用</button>
+              </td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-100);">
+              <td style="padding: 14px 24px; font-family: monospace; font-size: 13px; color: var(--neutral-500);">U004</td>
+              <td style="padding: 14px 24px;">
+                <div class="flex items-center gap-2">
+                  <div class="avatar" style="width: 32px; height: 32px; font-size: 13px; background: linear-gradient(135deg, var(--success-400), var(--success-600));">M</div>
+                  <strong>mbti_guy</strong>
+                </div>
+              </td>
+              <td style="padding: 14px 24px;">31</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-primary">INTP</span></td>
+              <td style="padding: 14px 24px;"><span class="text-xs text-muted">无</span></td>
+              <td style="padding: 14px 24px; font-size: 13px; color: var(--neutral-600);">2026-06-28</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-success">活跃</span></td>
+              <td style="padding: 14px 24px; text-align: right;">
+                <button class="btn btn-sm btn-ghost">查看</button>
+                <button class="btn btn-sm btn-ghost" style="color: var(--danger-500);">停用</button>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 14px 24px; font-family: monospace; font-size: 13px; color: var(--neutral-500);">U005</td>
+              <td style="padding: 14px 24px;">
+                <div class="flex items-center gap-2">
+                  <div class="avatar" style="width: 32px; height: 32px; font-size: 13px; background: linear-gradient(135deg, var(--neutral-400), var(--neutral-600));">N</div>
+                  <strong>no_cont</strong>
+                  <span class="tag tag-warning" style="font-size: 10px;">未设联系人</span>
+                </div>
+              </td>
+              <td style="padding: 14px 24px;">19</td>
+              <td style="padding: 14px 24px;"><span class="text-xs text-muted">未完成</span></td>
+              <td style="padding: 14px 24px;"><span class="tag tag-warning">medium</span> · 07-03</td>
+              <td style="padding: 14px 24px; font-size: 13px; color: var(--neutral-600);">2026-07-02</td>
+              <td style="padding: 14px 24px;"><span class="tag tag-neutral">已停用</span></td>
+              <td style="padding: 14px 24px; text-align: right;">
+                <button class="btn btn-sm btn-ghost">查看</button>
+                <button class="btn btn-sm btn-primary">启用</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

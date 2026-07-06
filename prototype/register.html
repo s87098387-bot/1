@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>注册 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="login.html" class="nav-item">已有账号？登录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gradient-hero" style="position: relative; z-index: 1;">
+    <div class="container" style="padding-top: 96px; padding-bottom: 40px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 1100px; margin: 0 auto; align-items: center;">
+        <!-- 左侧插图 -->
+        <div style="padding: 32px;">
+          <h1 style="font-family: var(--font-heading-cn); font-size: 40px; line-height: 1.3; font-weight: 600; color: var(--neutral-800); margin-bottom: 20px;">
+            欢迎加入愈心
+          </h1>
+          <p style="font-size: 16px; line-height: 1.7; color: var(--neutral-600); margin-bottom: 32px;">
+            几分钟完成注册，开启你的情绪愈疗之旅。<br>
+            注册成功后，你可以选择完成 <strong style="color: var(--primary-700);">MBTI 人格测试</strong>，让助手更懂你。
+          </p>
+          <div class="card" style="background: linear-gradient(135deg, var(--primary-50), var(--accent-50)); padding: 20px;">
+            <div class="flex items-center gap-3 mb-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-700)" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+              <strong style="color: var(--primary-800); font-size: 15px;">注册仅需 1 分钟</strong>
+            </div>
+            <div class="flex items-center gap-3 mb-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-700)" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+              <strong style="color: var(--primary-800); font-size: 15px;">匿名保护</strong>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-700)" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+              <strong style="color: var(--primary-800); font-size: 15px;">本地存储，无云端上传</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧表单 -->
+        <div class="card" style="padding: 40px; box-shadow: var(--shadow-lg);">
+          <h2 style="font-family: var(--font-heading-cn); font-size: 24px; font-weight: 600; color: var(--neutral-800); margin-bottom: 24px;">创建账号</h2>
+
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label class="label" for="username">用户名</label>
+              <input id="username" class="input" type="text" placeholder="3-20 个字符，字母/数字/下划线" required>
+              <span class="error-text" id="usernameError" style="display:none;">用户名必须为 3-20 个字符</span>
+            </div>
+
+            <div class="form-group">
+              <label class="label" for="password">密码</label>
+              <input id="password" class="input" type="password" placeholder="≥ 8 位，含字母与数字" required>
+              <span class="error-text" id="passwordError" style="display:none;">密码至少 8 位且包含字母和数字</span>
+            </div>
+
+            <div class="form-group">
+              <label class="label" for="confirmPassword">确认密码</label>
+              <input id="confirmPassword" class="input" type="password" placeholder="请再次输入密码" required>
+              <span class="error-text" id="confirmError" style="display:none;">两次密码不一致</span>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="ageConfirmed" required>
+              <label for="ageConfirmed">
+                <strong>我已年满 14 周岁</strong>，并同意遵守《用户协议》与《隐私政策》。
+                根据相关法规，未满 14 周岁需在监护人陪同下使用专业心理咨询服务。
+              </label>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary btn-lg w-full" disabled>
+              注册并继续
+            </button>
+
+            <div class="text-center mt-6 text-sm text-muted">
+              已有账号？<a href="login.html">立即登录</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const ageConfirmed = document.getElementById('ageConfirmed');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function validate() {
+      const u = username.value.trim();
+      const p = password.value;
+      const c = confirmPassword.value;
+      const ok = u.length >= 3 && u.length <= 20 && p.length >= 8 && /[a-zA-Z]/.test(p) && /\d/.test(p) && p === c && ageConfirmed.checked;
+      submitBtn.disabled = !ok;
+      return ok;
+    }
+
+    [username, password, confirmPassword, ageConfirmed].forEach(el => {
+      el.addEventListener('input', validate);
+      el.addEventListener('change', validate);
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (validate()) {
+        alert('注册成功！即将跳转 MBTI 测试（可跳过）');
+        window.location.href = 'mbti-test.html';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>MBTI 重测 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="profile.html" class="nav-item">返回个人中心</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="position: relative; z-index: 1;">
+    <div class="container" style="padding-top: 96px; padding-bottom: 40px;">
+      <div style="max-width: 720px; margin: 0 auto;">
+        <!-- 重测提示 -->
+        <div class="alert alert-warning mb-6">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <strong>当前为「MBTI 重测」</strong><br>
+            <span style="font-size: 13px;">上次结果：INFP · 调停者（2026-07-01）。提交后将覆盖更新 mbti_type、mbti_dimensions、mbti_completed_at 三个字段。</span>
+          </div>
+        </div>
+
+        <!-- 进度区 -->
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <h2 style="font-family: var(--font-heading-cn); font-size: 22px; font-weight: 600; color: var(--neutral-800); margin-bottom: 4px;">MBTI 人格测试（重测）</h2>
+              <p style="font-size: 14px; color: var(--neutral-500);">共 <strong>12</strong> 题，约 3 分钟</p>
+            </div>
+            <span class="tag tag-accent" style="font-size: 14px; padding: 6px 14px;">重测</span>
+          </div>
+          <div style="background: var(--neutral-100); height: 8px; border-radius: 4px; overflow: hidden;">
+            <div style="width: 25%; height: 100%; background: linear-gradient(90deg, var(--accent-500), var(--primary-500));"></div>
+          </div>
+        </div>
+
+        <!-- 简化题目卡 -->
+        <div class="card card-healing" style="padding: 40px;">
+          <div class="tag tag-primary mb-4">EI · 外向 / 内向</div>
+          <h3 style="font-family: var(--font-heading-cn); font-size: 22px; font-weight: 600; color: var(--neutral-800); line-height: 1.4; margin-bottom: 32px;">
+            Q3. 一天结束后，你更享受：
+          </h3>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <label style="padding: 14px 16px; background: white; border: 1.5px solid var(--neutral-200); border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 12px;">
+              <input type="radio" name="q3" value="E" style="accent-color: var(--primary-500);">
+              <span style="font-size: 15px;">和朋友一起吃饭聊天</span>
+            </label>
+            <label style="padding: 14px 16px; background: white; border: 1.5px solid var(--neutral-200); border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 12px;">
+              <input type="radio" name="q3" value="E" style="accent-color: var(--primary-500);">
+              <span style="font-size: 15px;">参加小组活动或派对</span>
+            </label>
+            <label style="padding: 14px 16px; background: white; border: 1.5px solid var(--neutral-200); border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 12px;">
+              <input type="radio" name="q3" value="I" style="accent-color: var(--primary-500);">
+              <span style="font-size: 15px;">一个人在家看书或追剧</span>
+            </label>
+            <label style="padding: 14px 16px; background: white; border: 1.5px solid var(--neutral-200); border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 12px;">
+              <input type="radio" name="q3" value="I" style="accent-color: var(--primary-500);">
+              <span style="font-size: 15px;">安静的散步或冥想</span>
+            </label>
+          </div>
+
+          <div class="flex justify-between mt-8">
+            <button class="btn btn-ghost">取消重测</button>
+            <button class="btn btn-primary" onclick="window.location.href='mbti-result.html'">
+              下一题
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

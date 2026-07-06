@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>情绪档案 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="chat.html" class="nav-item">对话</a>
+        <a href="resources.html" class="nav-item">资源</a>
+        <a href="emotion-archive.html" class="nav-item active">档案</a>
+        <a href="profile.html" class="nav-item">个人中心</a>
+      </nav>
+      <div class="user-menu">
+        <div class="avatar">A</div>
+        <span class="text-sm font-medium">测试用户A</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" style="position: relative; z-index: 1;">
+    <div class="container">
+      <!-- 标题 -->
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h1 style="font-family: var(--font-heading-cn); font-size: 32px; font-weight: 600; color: var(--neutral-800);">情绪档案</h1>
+          <p style="color: var(--neutral-500); margin-top: 4px;">回溯你 14 天内的情绪变化，识别自己的情绪模式</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-sm btn-secondary">7 天</button>
+          <button class="btn btn-sm btn-primary">14 天</button>
+          <button class="btn btn-sm btn-secondary">30 天</button>
+          <button class="btn btn-sm btn-secondary">自定义</button>
+        </div>
+      </div>
+
+      <!-- 6 情绪堆叠面积图 -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="flex justify-between items-center mb-4" style="flex-wrap: wrap; gap: 12px;">
+          <h2 class="section-title" style="font-size: 18px; margin: 0;">情绪趋势（14 天）</h2>
+          <div class="flex gap-2 text-xs" id="trendLegend" style="flex-wrap: wrap;">
+            <div class="legend-chip" data-series="焦虑" title="查看 焦虑 情绪走势">
+              <span class="legend-swatch" style="background:#F59E0B;"></span>焦虑
+            </div>
+            <div class="legend-chip" data-series="悲伤" title="查看 悲伤 情绪走势">
+              <span class="legend-swatch" style="background:#3B82F6;"></span>悲伤
+            </div>
+            <div class="legend-chip" data-series="愤怒" title="查看 愤怒 情绪走势">
+              <span class="legend-swatch" style="background:#EF4444;"></span>愤怒
+            </div>
+            <div class="legend-chip" data-series="恐惧" title="查看 恐惧 情绪走势">
+              <span class="legend-swatch" style="background:#8B5CF6;"></span>恐惧
+            </div>
+            <div class="legend-chip" data-series="平静" title="查看 平静 情绪走势">
+              <span class="legend-swatch" style="background:#10B981;"></span>平静
+            </div>
+            <div class="legend-chip" data-series="愉悦" title="查看 愉悦 情绪走势">
+              <span class="legend-swatch" style="background:#EC4899;"></span>愉悦
+            </div>
+          </div>
+        </div>
+        <div id="trendChart" style="width: 100%; height: 400px;"></div>
+      </div>
+
+      <!-- 关键事件 -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <div class="card">
+          <h2 class="section-title" style="font-size: 18px;">关键事件标注</h2>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <a class="event-card" href="chat.html?conversation=A&amp;highlight=msg-13">
+              <div class="flex justify-between items-center mb-2">
+                <strong style="color: #92400E;">2026-07-02</strong>
+                <span class="tag tag-warning">medium 风险</span>
+              </div>
+              <p style="font-size: 14px; color: var(--neutral-700); margin-bottom: 4px;">工作汇报焦虑爆发，关键词命中</p>
+              <p class="text-xs text-muted">8 条对话 · 持续 25 分钟</p>
+              <span class="event-card-hint">查看对话 →</span>
+            </a>
+            <a class="event-card event-success" href="chat.html?conversation=A&amp;highlight=msg-10">
+              <div class="flex justify-between items-center mb-2">
+                <strong style="color: #047857;">2026-07-04</strong>
+                <span class="tag tag-success">正向事件</span>
+              </div>
+              <p style="font-size: 14px; color: var(--neutral-700); margin-bottom: 4px;">与朋友倾诉后情绪趋于平稳</p>
+              <p class="text-xs text-muted">5 条对话 · 持续 18 分钟</p>
+              <span class="event-card-hint">查看对话 →</span>
+            </a>
+            <a class="event-card event-info" href="chat.html?conversation=B&amp;highlight=msg-4">
+              <div class="flex justify-between items-center mb-2">
+                <strong style="color: #1E40AF;">2026-07-05</strong>
+                <span class="tag tag-primary">行为改变</span>
+              </div>
+              <p style="font-size: 14px; color: var(--neutral-700); margin-bottom: 4px;">开始使用呼吸训练，情绪明显改善</p>
+              <p class="text-xs text-muted">3 条对话 · 持续 12 分钟</p>
+              <span class="event-card-hint">查看对话 →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 统计 -->
+        <div class="card">
+          <h2 class="section-title" style="font-size: 18px;">情绪分布</h2>
+          <div id="pieChart" style="width: 100%; height: 240px;"></div>
+          <div class="grid grid-cols-2 gap-3" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;">
+            <div style="padding: 12px; background: var(--warning-50); border-radius: 8px;">
+              <div class="text-xs text-muted">主导情绪</div>
+              <div style="font-weight: 600; color: var(--warning-700);">焦虑 38%</div>
+            </div>
+            <div style="padding: 12px; background: var(--primary-50); border-radius: 8px;">
+              <div class="text-xs text-muted">最稳定情绪</div>
+              <div style="font-weight: 600; color: var(--primary-700);">平静 22%</div>
+            </div>
+            <div style="padding: 12px; background: var(--accent-50); border-radius: 8px;">
+              <div class="text-xs text-muted">峰值情绪</div>
+              <div style="font-weight: 600; color: var(--accent-700);">恐惧 0.95</div>
+            </div>
+            <div style="padding: 12px; background: var(--success-50); border-radius: 8px;">
+              <div class="text-xs text-muted">改善趋势</div>
+              <div style="font-weight: 600; color: var(--success-700);">↗ +18%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 导出 -->
+      <div class="card mt-6" style="margin-top: 24px;">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">数据导出</h3>
+            <p class="text-sm text-muted">导出 CSV 格式数据，导出操作会记录到审计日志</p>
+          </div>
+          <button class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            导出 CSV
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 堆叠面积图
+    const trendChart = echarts.init(document.getElementById('trendChart'));
+    const dates = ['06-23', '06-24', '06-25', '06-26', '06-27', '06-28', '06-29', '06-30', '07-01', '07-02', '07-03', '07-04', '07-05', '07-06'];
+    const emotionData = {
+      焦虑: [0.4, 0.35, 0.5, 0.55, 0.3, 0.2, 0.25, 0.45, 0.6, 0.7, 0.65, 0.5, 0.4, 0.3],
+      悲伤: [0.2, 0.25, 0.15, 0.15, 0.2, 0.15, 0.1, 0.2, 0.2, 0.15, 0.15, 0.2, 0.15, 0.1],
+      愤怒: [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.1, 0.05, 0.05, 0.05],
+      恐惧: [0.1, 0.1, 0.1, 0.1, 0.05, 0.05, 0.05, 0.1, 0.1, 0.05, 0.05, 0.1, 0.05, 0.05],
+      平静: [0.15, 0.15, 0.1, 0.1, 0.25, 0.3, 0.3, 0.15, 0.05, 0.05, 0.05, 0.1, 0.2, 0.3],
+      愉悦: [0.1, 0.1, 0.1, 0.05, 0.15, 0.25, 0.25, 0.05, 0.0, 0.0, 0.0, 0.05, 0.15, 0.2],
+    };
+    const colorMap = { 焦虑: '#F59E0B', 悲伤: '#3B82F6', 愤怒: '#EF4444', 恐惧: '#8B5CF6', 平静: '#10B981', 愉悦: '#EC4899' };
+
+    // 事件 → 对话锚点映射
+    const eventAnchorMap = {
+      'medium 风险': { conversation: 'A', messageId: 'msg-13' },
+      '开始呼吸训练': { conversation: 'B', messageId: 'msg-4' },
+    };
+    function navToEvent(conversationId, messageId) {
+      window.location.href = `chat.html?conversation=${conversationId}&highlight=${messageId}`;
+    }
+
+    trendChart.setOption({
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'cross' },
+        formatter: function (params) {
+          if (!params || !params.length) return '';
+          const dateLabel = params[0].axisValueLabel;
+          const idx = params[0].dataIndex;
+          // 行：● 情绪名 数值
+          const rows = Object.keys(emotionData).map(name => {
+            const v = (emotionData[name][idx] ?? 0).toFixed(2);
+            const color = colorMap[name];
+            return `<div style="display:flex;align-items:center;gap:6px;line-height:1.6;">
+              <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${color};"></span>
+              <span style="min-width:48px;">${name}</span>
+              <span style="font-family:var(--font-mono);font-weight:600;">${v}</span>
+            </div>`;
+          }).join('');
+          return `<div style="font-size:12px;color:var(--neutral-700);">
+            <div style="font-weight:600;margin-bottom:4px;">${dateLabel}</div>
+            ${rows}
+          </div>`;
+        },
+      },
+      legend: { show: false },
+      grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+      xAxis: { type: 'category', boundaryGap: false, data: dates, axisLine: { lineStyle: { color: '#E4E4E7' } }, axisLabel: { color: '#71717A' } },
+      yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: '#71717A' }, splitLine: { lineStyle: { color: '#F4F4F5' } } },
+      series: Object.keys(emotionData).map(name => ({
+        name, type: 'line', stack: 'total', smooth: true, areaStyle: { opacity: 0.6 }, lineStyle: { width: 2 },
+        itemStyle: { color: colorMap[name] },
+        data: emotionData[name],
+        // emphasis.focus='series' 让 hover 时自动 dim 其他系列
+        emphasis: { focus: 'series' },
+        markPoint: name === '焦虑' ? {
+          symbol: 'pin', symbolSize: 50,
+          data: [
+            { name: 'medium 风险', coord: ['07-02', 0.7], itemStyle: { color: '#F59E0B' }, label: { fontSize: 10 }, value: 1 },
+            { name: '开始呼吸训练', coord: ['07-05', 0.4], itemStyle: { color: '#3B82F6' }, label: { fontSize: 10 }, value: 1 },
+          ],
+        } : undefined,
+      })),
+    });
+
+    // markPoint 点击跳转
+    trendChart.on('click', function (params) {
+      if (params.componentType === 'markPoint' && params.name && eventAnchorMap[params.name]) {
+        const target = eventAnchorMap[params.name];
+        navToEvent(target.conversation, target.messageId);
+      }
+    });
+
+    // 静态 legend 芯片交互：hover → 高亮某 series；其他系列通过 emphasis.focus 变暗
+    document.querySelectorAll('#trendLegend .legend-chip').forEach(chip => {
+      const name = chip.dataset.series;
+      chip.addEventListener('mouseenter', () => {
+        trendChart.dispatchAction({ type: 'highlight', seriesName: name });
+      });
+      chip.addEventListener('mouseleave', () => {
+        trendChart.dispatchAction({ type: 'downplay', seriesName: name });
+      });
+    });
+
+    // 饼图
+    const pieChart = echarts.init(document.getElementById('pieChart'));
+    pieChart.setOption({
+      tooltip: { trigger: 'item' },
+      series: [{
+        type: 'pie',
+        radius: ['50%', '75%'],
+        avoidLabelOverlap: false,
+        label: { show: false },
+        data: [
+          { value: 38, name: '焦虑', itemStyle: { color: '#F59E0B' } },
+          { value: 22, name: '平静', itemStyle: { color: '#10B981' } },
+          { value: 16, name: '悲伤', itemStyle: { color: '#3B82F6' } },
+          { value: 12, name: '愉悦', itemStyle: { color: '#EC4899' } },
+          { value: 7, name: '恐惧', itemStyle: { color: '#8B5CF6' } },
+          { value: 5, name: '愤怒', itemStyle: { color: '#EF4444' } },
+        ],
+      }],
+    });
+
+    window.addEventListener('resize', () => { trendChart.resize(); pieChart.resize(); });
+  </script>
+</body>
+</html>

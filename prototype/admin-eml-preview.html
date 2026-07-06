@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>保护性邮件预览 · 愈心</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">愈</div>
+        <span>愈心 · EmotionCare</span>
+      </a>
+      <nav class="nav">
+        <a href="admin-users.html" class="nav-item">用户管理</a>
+        <a href="admin-risk-logs.html" class="nav-item active">预警日志</a>
+      </nav>
+      <div class="user-menu">
+        <div class="avatar" style="background: linear-gradient(135deg, var(--warning-500), var(--danger-500));">管</div>
+        <span class="text-sm font-medium">管理员 · 张主管</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" style="position: relative; z-index: 1;">
+    <div class="container">
+      <a href="admin-risk-logs.html" class="btn btn-ghost mb-4">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        返回预警日志
+      </a>
+
+      <div style="display: grid; grid-template-columns: 1fr 360px; gap: 24px;">
+        <!-- 邮件预览 -->
+        <div>
+          <div class="card" style="padding: 0; overflow: hidden;">
+            <!-- 邮件头部 -->
+            <div style="background: linear-gradient(135deg, var(--danger-500), #DC2626); padding: 32px; color: white;">
+              <div class="flex items-center gap-3 mb-3">
+                <div style="width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <div>
+                  <div style="font-size: 12px; opacity: 0.85;">愈心 · 保护性关怀邮件</div>
+                  <h2 style="font-size: 20px; font-weight: 600; margin: 0;">您的家人可能需要您的关心</h2>
+                </div>
+              </div>
+            </div>
+
+            <!-- 邮件元数据 -->
+            <div style="padding: 24px 32px; border-bottom: 1px solid var(--neutral-200); background: var(--neutral-50);">
+              <div style="display: grid; grid-template-columns: 80px 1fr; gap: 8px 16px; font-size: 14px;">
+                <span class="text-muted">发件人：</span>
+                <span><strong>愈心关怀机器人</strong> &lt;care@emotioncare.local&gt;</span>
+                <span class="text-muted">收件人：</span>
+                <span>mom_alice@example.com</span>
+                <span class="text-muted">时间：</span>
+                <span>2026-07-06 02:15:32 (UTC+8)</span>
+                <span class="text-muted">主题：</span>
+                <span><strong>【愈心关怀】您的家人 alice 可能需要陪伴</strong></span>
+              </div>
+            </div>
+
+            <!-- 邮件正文 -->
+            <div style="padding: 40px 48px; line-height: 1.8; font-size: 15px; color: var(--neutral-800);">
+              <p>尊敬的紧急联系人：</p>
+              <p>您好。我们是「愈心 · EmotionCare」情绪关怀助手。</p>
+              <p>在最近的一次对话中，我们留意到 <strong>alice</strong>（用户名）当前的情绪状态比较低落，可能需要身边人的关心与陪伴。由于隐私保护，我们无法向您透露具体的对话内容，但我们希望您能在合适的时候主动联系她，让她感受到被关心。</p>
+
+              <div style="background: linear-gradient(135deg, #FEF3C7, #FDE68A); border-left: 4px solid var(--warning-500); padding: 20px; border-radius: 8px; margin: 24px 0;">
+                <strong style="color: #92400E;">一些您可以做的事：</strong>
+                <ul style="margin-top: 8px; padding-left: 20px; color: #78350F;">
+                  <li>主动发一条消息问候，不需要提及此事</li>
+                  <li>约她一起散步、吃饭或做她喜欢的活动</li>
+                  <li>认真倾听，不评判、不打断</li>
+                  <li>如果她愿意，分享一些温暖的话语</li>
+                </ul>
+              </div>
+
+              <p><strong>如需专业帮助：</strong></p>
+              <ul style="padding-left: 20px;">
+                <li>24 小时心理援助热线：<a href="tel:400-161-9995" style="color: var(--primary-600); font-weight: 600;">400-161-9995</a></li>
+                <li>北京心理危机研究与干预中心：<a href="tel:010-82951332" style="color: var(--primary-600); font-weight: 600;">010-82951332</a></li>
+                <li>生命热线：<a href="tel:400-161-9995" style="color: var(--primary-600); font-weight: 600;">400-161-9995</a></li>
+              </ul>
+
+              <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--neutral-200); font-size: 13px; color: var(--neutral-500);">
+                <p>此邮件由「愈心」系统自动发送，旨在提醒紧急联系人关注用户状态。<br>我们<strong>不会</strong>向您透露用户的聊天内容、对话时间戳或具体情绪标签。<br>如不希望接收此类邮件，请回复「退订」或在用户端移除紧急联系人。</p>
+              </div>
+
+              <p style="margin-top: 24px;">愿温暖常在。<br>愈心团队</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 侧边：元信息 + 操作 -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card">
+            <h3 class="section-title" style="font-size: 16px;">邮件元信息</h3>
+            <div style="display: grid; grid-template-columns: 80px 1fr; gap: 8px 12px; font-size: 13px; margin-top: 12px;">
+              <span class="text-muted">事件 ID：</span>
+              <span style="font-family: monospace;">EVT-20260706-01</span>
+              <span class="text-muted">用户：</span>
+              <span>alice (U001)</span>
+              <span class="text-muted">风险等级：</span>
+              <span><span class="tag tag-danger">critical</span></span>
+              <span class="text-muted">联系人：</span>
+              <span>妈妈 · 父母</span>
+              <span class="text-muted">文件路径：</span>
+              <span style="font-family: monospace; word-break: break-all;">logs/emails/20260706-021530-2.eml</span>
+              <span class="text-muted">文件大小：</span>
+              <span>3.4 KB</span>
+              <span class="text-muted">发送状态：</span>
+              <span><span class="tag tag-success">已送达</span></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title" style="font-size: 16px;">合规性检查</h3>
+            <ul style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+              <li class="flex items-center gap-2" style="font-size: 13px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success-500)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                不含聊天原文
+              </li>
+              <li class="flex items-center gap-2" style="font-size: 13px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success-500)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                不含情绪标签
+              </li>
+              <li class="flex items-center gap-2" style="font-size: 13px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success-500)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                不含时间戳
+              </li>
+              <li class="flex items-center gap-2" style="font-size: 13px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success-500)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                不含 UID
+              </li>
+              <li class="flex items-center gap-2" style="font-size: 13px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success-500)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                含热线电话
+              </li>
+              <li class="flex items-center gap-2" style="font-size: 13px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success-500)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                含退订说明
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title" style="font-size: 16px;">操作</h3>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+              <button class="btn btn-secondary">下载 .eml 文件</button>
+              <button class="btn btn-secondary">重新发送</button>
+              <button class="btn btn-ghost" style="color: var(--danger-500);">撤回邮件</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
